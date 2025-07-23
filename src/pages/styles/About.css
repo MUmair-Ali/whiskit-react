@@ -1,0 +1,316 @@
+.about-us-section {
+    padding: 3.2rem;
+    margin: auto;
+    gap: 6.4rem;
+    background-color: var(--section-bg-color);
+    animation: slideDownFade 0.6s ease-in-out both;
+}
+
+.about-section {
+        min-height: 60vh;
+        position: relative;
+    padding: 8rem 0;
+    margin: 2rem auto;
+    background-color: var(--background-color);
+    text-align: center;
+    overflow: hidden;
+    animation: slideDownFade 0.6s ease-in-out both;
+}
+
+.about-section .container {
+    max-width: 80%;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    align-items: center;
+}
+
+.about-section h2 {
+    font-size: clamp(3.2rem, 4vw, 4.8rem);
+    color: var(--primary-dark);
+    margin-bottom: 2rem;
+    font-weight: 800;
+}
+
+.about-section p {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 90rem;
+    margin-bottom: 2rem;
+}
+
+.lottie-bg-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.lottie-animation-about {
+width: 100%;
+height: 100%;
+object-fit: cover;
+opacity: 0.1;
+}
+
+.facts-section {
+    padding: 8rem 0;
+    background-color: var(--section-bg-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.facts-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255, 154, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 106, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.facts-section .container {
+    max-width: 85%;
+    margin: auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.facts-section h2 {
+    font-size: clamp(3rem, 3.5vw, 4.2rem);
+    color: var(--primary-dark);
+    margin-bottom: 4rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+}
+
+.facts-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 2px;
+}
+
+#facts-grid {
+    gap: 2.5rem;
+    padding: 2rem 0;
+}
+
+.fact-card {
+    position: relative;
+    width: 100%;
+    min-height: 16rem;
+    background: linear-gradient(135deg, var(--background-color) 0%, rgba(255, 248, 242, 0.95) 100%);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 
+        0 4px 20px rgba(255, 154, 0, 0.1),
+        0 8px 40px rgba(255, 106, 0, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: 1px solid rgba(255, 154, 0, 0.15);
+}
+
+.fact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+}
+
+.fact-card:hover::before {
+    transform: scaleX(1);
+}
+
+.fact-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 
+        0 12px 30px rgba(255, 154, 0, 0.2),
+        0 20px 60px rgba(255, 106, 0, 0.15);
+    border-color: rgba(255, 154, 0, 0.3);
+}
+
+/* Decorative elements */
+.fact-card::after {
+    content: '';
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, var(--primary-light), var(--primary-color));
+    border-radius: 50%;
+    opacity: 0.1;
+    transition: all 0.3s ease;
+}
+
+.fact-card:hover::after {
+    opacity: 0.2;
+    transform: scale(1.2) rotate(180deg);
+}
+
+.notititle {
+    color: var(--primary-dark);
+    padding: 2rem 2rem 0.5rem 2rem;
+    font-weight: 600;
+    font-size: 1.6rem;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.notititle::before {
+    content: '🔥';
+    font-size: 1.4rem;
+    opacity: 0.8;
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.fact-card:hover .notititle::before {
+    transform: scale(1.1) rotate(15deg);
+}
+
+.notibody {
+    color: var(--text-color);
+    padding: 1rem 2rem 2rem 2rem;
+    font-size: 1.4rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+    transition: all 0.3s ease;
+}
+
+/* Glow effect on hover */
+.fact-card .glow-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 154, 0, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.fact-card:hover .glow-effect {
+    opacity: 1;
+}
+
+/* Enhanced mobile responsiveness */
+@media screen and (max-width: 760px) {
+    .facts-section .container {
+        max-width: 90%;
+    }
+    
+    .fact-card {
+        min-height: 14rem;
+    }
+    
+    .notititle {
+        font-size: 1.5rem;
+        padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+    }
+    
+    .notibody {
+        font-size: 1.3rem;
+        padding: 0.8rem 1.5rem 1.5rem 1.5rem;
+    }
+    
+    #facts-grid {
+        gap: 2rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .fact-card {
+        min-height: 12rem;
+    }
+    
+    .notititle {
+        font-size: 1.4rem;
+    }
+    
+    .notibody {
+        font-size: 1.2rem;
+    }
+}
+
+.dishes-section {
+    padding: 8rem 0;
+    background-color: var(--background-color);
+    overflow: visible;
+    position: relative;
+    z-index: 0;
+}
+
+.dishes-section .container {
+    max-width: 85%;
+    margin: auto;
+    text-align: center;
+}
+
+.dishes-section h2 {
+    font-size: clamp(3rem, 3.5vw, 4.2rem);
+    color: var(--primary-dark);
+    margin-bottom: 4rem;
+    font-weight: 700;
+}
+
+/* Enhanced grid system for dishes */
+.dishes-section .grid-three-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    justify-items: center;
+    align-items: start;
+    padding: 2rem 0;
+}
+
+
+/* Responsive adjustments */
+@media screen and (max-width: 760px) {
+    .about-section .container,
+    .dishes-section .container {
+        max-width: 90%;
+    }
+
+      .glow-wrapper {
+    width: 90%;             
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,18 @@
+[
+    {
+        "page":"Home",
+        "link": "/"
+    },
+    {
+        "page":"About",
+        "link": "/about"
+    },
+    {
+        "page":"Recipes",
+        "link": "/recipes"
+    },
+    {
+        "page":"Contact",
+        "link": "/contact"
+    }
+]

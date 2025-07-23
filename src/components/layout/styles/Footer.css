@@ -1,0 +1,333 @@
+.footer-section {
+  background: linear-gradient(135deg, var(--section-bg-color) 0%, rgba(255, 242, 225, 0.95) 100%);
+  position: relative;
+  padding: 6rem 0 0 0;
+  overflow: hidden;
+}
+
+.footer-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at top left, rgba(255, 154, 0, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom right, rgba(255, 106, 0, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.footer-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+.footer-contact {
+  height: auto;
+  min-height: 12rem;
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, var(--background-color) 0%, rgba(255, 248, 242, 0.9) 100%);
+  border-radius: 16px;
+  box-shadow: 
+    0 4px 20px rgba(255, 154, 0, 0.1),
+    0 8px 30px rgba(255, 106, 0, 0.05);
+  border: 1px solid rgba(255, 154, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-contact::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.footer-contact:hover::before {
+  transform: scaleX(1);
+}
+
+.footer-contact:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 8px 25px rgba(255, 154, 0, 0.15),
+    0 15px 45px rgba(255, 106, 0, 0.1);
+  border-color: rgba(255, 154, 0, 0.25);
+}
+
+.footer-contact .icon {
+  color: var(--primary-color);
+  font-size: 3.6rem;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 1.2rem;
+  background-color: rgba(255, 154, 0, 0.1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6rem;
+  min-height: 6rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.footer-contact .icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 154, 0, 0.15), rgba(255, 106, 0, 0.1));
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.footer-contact:hover .icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.footer-contact:hover .icon::before {
+  opacity: 1;
+}
+
+/* Special rotation for location icon */
+.footer-contact:nth-child(2) .icon {
+  transform: rotate(0deg);
+}
+
+.footer-contact:nth-child(2):hover .icon {
+  transform: scale(1.1) rotate(15deg);
+}
+
+.footer-contact-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.footer-contact-text p {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.footer-contact-text p:first-child {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  position: relative;
+  display: inline-block;
+}
+
+.footer-contact:hover .footer-contact-text p:first-child {
+  color: var(--primary-color);
+}
+
+.footer-contact-text p:last-child {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.footer-contact:hover .footer-contact-text p:last-child {
+  color: var(--text-color);
+}
+
+.copyright-area {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  padding: 3rem 0;
+  margin-top: 6rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.copyright-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.05) 50%, transparent 70%);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+.copyright-text p {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--background-color);
+  font-weight: 500;
+}
+
+.copyright-text p a {
+  color: var(--primary-light);
+  font-weight: 700;
+  margin-left: 0.8rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.copyright-text p a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-light);
+  transition: width 0.3s ease;
+}
+
+.copyright-text p a:hover {
+  color: var(--background-color);
+  transform: translateY(-1px);
+}
+
+.copyright-text p a:hover::after {
+  width: 100%;
+}
+
+.footer-menu ul {
+  display: flex;
+  justify-content: end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-menu li {
+  display: inline-block;
+  margin-left: 2rem;
+  position: relative;
+}
+
+.footer-menu li:first-child {
+  margin-left: 0;
+}
+
+.footer-menu li a {
+  font-size: 1.5rem;
+  color: var(--background-color);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.8rem 1.2rem;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  display: block;
+}
+
+.footer-menu li a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.footer-menu li:hover a {
+  color: var(--primary-light);
+  transform: translateY(-2px);
+}
+
+.footer-menu li:hover a::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 980px) {
+  .footer-contact {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+  
+  .footer-contact .icon {
+    font-size: 3.2rem;
+    min-width: 5.5rem;
+    min-height: 5.5rem;
+  }
+  
+  .footer-contact-text p:first-child {
+    font-size: 1.6rem;
+  }
+  
+  .footer-contact-text p {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (max-width: 760px) {
+  .footer-section {
+    padding: 4rem 0 2rem 0;
+  }
+  
+  .footer-contact {
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    min-height: auto;
+  }
+  
+  .footer-contact .icon {
+    margin-bottom: 1rem;
+  }
+  
+  .footer-menu ul {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .footer-menu li {
+    margin-left: 0;
+  }
+  
+  .copyright-area {
+    margin-top: 2rem;
+  }
+  
+  .copyright-text {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .footer-contact-text p:first-child {
+    font-size: 1.5rem;
+  }
+  
+  .footer-contact-text p {
+    font-size: 1.3rem;
+  }
+  
+  .footer-menu li a {
+    font-size: 1.4rem;
+    padding: 0.6rem 1rem;
+  }
+}

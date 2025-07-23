@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Pizza Margherita",
+    "image": "https://safrescobaldistatic.blob.core.windows.net/media/2022/11/PIZZA-MARGHERITA.jpg",
+    "origin": "Italy",
+    "category": "Vegetarian",
+    "highlight": "Its tomato, basil, and mozzarella colors represent the Italian flag."
+  },
+  {
+    "name": "Chicken Biryani",
+    "image": "https://hamariweb.com/recipes/images/recipeimages/3464.jpg",
+    "origin": "Pakistan",
+    "category": "Chicken",
+    "highlight": "Layered with spices and flavor—it's a celebration on a plate."
+  },
+  {
+  "name": "Butter Chicken",
+  "image": "https://www.allrecipes.com/thmb/8L5gq8V7Kyl3qfoDe5vhCU_rvZI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/AR-141169-Easy-Indian-Butter-Chicken-DDMFS-4x3-beauty-588ff54d1e0f4a0788906e851e27d540.jpg",
+  "origin": "India",
+  "category": "Chicken",
+  "highlight": "A creamy, mildly spiced curry loved for its rich tomato & butter base."
+}
+]

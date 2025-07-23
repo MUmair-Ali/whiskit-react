@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Call us",
+    "value": "+91-9999999999",
+    "icon": "IoCallSharp"
+  },
+  {
+    "title": "Find us",
+    "value": "Karachi, Pakistan",
+    "icon": "MdPlace"
+  },
+  {
+    "title": "Contact us",
+    "value": "test@gmail.com",
+    "icon": "TbMailPlus"
+  }
+]

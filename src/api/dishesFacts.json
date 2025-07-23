@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Pizza Margherita",
+    "image": "https://example.com/images/pizza.jpg",
+    "origin": "Naples, Italy",
+    "category": "Vegetarian",
+    "fact": "Originally created for Queen Margherita, its tomato‑mozzarella‑basil toppings mimic the Italian flag."
+  },
+  {
+    "name": "Sushi (Nigiri & Maki)",
+    "image": "https://example.com/images/sushi.jpg",
+    "origin": "Japan",
+    "category": "Seafood",
+    "fact": "Started as a way to preserve fish in fermented rice; modern nigiri sushi arose in Edo (~1800) as a fast‑food street snack." 
+  },
+  {
+    "name": "Taco",
+    "image": "https://example.com/images/taco.jpg",
+    "origin": "Mexico",
+    "category": "Beef/Chicken",
+    "fact": "The word 'taco' was originally the paper miners used for gunpowder; today tacos are among the world’s most beloved street foods." 
+  },
+  {
+    "name": "Spaghetti Taco",
+    "image": "https://example.com/images/spaghetti-taco.jpg",
+    "origin": "USA (iCarly)",
+    "category": "Pasta/Fusion",
+    "fact": "Invented on Nickelodeon’s iCarly, it became trendy enough to be featured in The New York Times." 
+  },
+  {
+    "name": "Biryani",
+    "image": "https://example.com/images/biryani.jpg",
+    "origin": "Indian Subcontinent",
+    "category": "Rice & Meat",
+    "fact": "A fragrant layered rice dish combining spices, meat, and yogurt—celebrated globally and often crowned a top ‘rice dish’." 
+  },
+  {
+    "name": "Satay",
+    "image": "https://example.com/images/satay.jpg",
+    "origin": "Indonesia",
+    "category": "Chicken/Beef",
+    "fact": "Indonesia’s iconic skewered meat dipped in spicy peanut sauce—ranked #14 in CNN’s World’s 50 most delicious foods." 
+  },
+  {
+    "name": "Jollof Rice",
+    "image": "https://example.com/images/jollof-rice.jpg",
+    "origin": "West Africa",
+    "category": "Rice & Veg/Meat",
+    "fact": "So essential to West African cuisine that ‘a party without jollof is just a meeting’—it even has its own World Jollof Day on August 22." 
+  },
+  {
+    "name": "Currywurst",
+    "image": "https://example.com/images/currywurst.jpg",
+    "origin": "Germany",
+    "category": "Pork Sausage",
+    "fact": "Invented in Berlin in 1949 by Herta Heuwer, this sausage with curry‑ketchup is eaten ~800 million times each year in Germany." 
+  },
+  {
+    "name": "Fårikål",
+    "image": "https://example.com/images/farikål.jpg",
+    "origin": "Norway",
+    "category": "Mutton & Cabbage",
+    "fact": "Norway’s national dish, eaten by over 70 % of the population every autumn; it even has a Feast Day on the last Thursday in September." 
+  },
+  {
+    "name": "Butter Chicken",
+    "image": "https://example.com/images/butter-chicken.jpg",
+    "origin": "Delhi, India",
+    "category": "Chicken",
+    "fact": "A global icon of Indian cuisine—its tomato‑butter gravy blends Moorish, Portuguese and Indian flavors, and was at the center of an origin‑story legal dispute in Delhi." 
+  }
+]
