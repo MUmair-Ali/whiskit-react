@@ -1,124 +1,21 @@
 import { memo } from 'react';
-import './styles/Loader.css';
-import styled from 'styled-components';
 
 const Loader = memo(() => {
   return (
-    <div className="loader-section">
-      <StyledWrapper>
-        <div className="three-body">
-          <div className="three-body__dot" />
-          <div className="three-body__dot" />
-          <div className="three-body__dot" />
-        </div>
-      </StyledWrapper>
+    <div
+      className="min-h-[60vh] w-full flex flex-col items-center justify-center gap-4 bg-transparent py-20"
+      role="status"
+      aria-live="polite"
+    >
+      <div className="relative w-12 h-12">
+        <span className="absolute inset-0 rounded-full border-2 border-[var(--hairline)]" />
+        <span className="absolute inset-0 rounded-full border-2 border-transparent border-t-[var(--saffron)] animate-spin" />
+      </div>
+      <span className="text-[0.875rem] font-medium text-[var(--ink-muted)] tracking-[0.02em]">
+        Preparing recipes…
+      </span>
     </div>
   );
-})
-
-const StyledWrapper = styled.div`
-  .three-body {
-    --uib-size: 50px;
-    --uib-speed: 0.8s;
-    --uib-color: #ff9a00;
-    position: relative;
-    display: inline-block;
-    height: var(--uib-size);
-    width: var(--uib-size);
-    animation: spin78236 calc(var(--uib-speed) * 2.5) infinite linear;
-  }
-
-  .three-body__dot {
-    position: absolute;
-    height: 100%;
-    width: 30%;
-  }
-
-  .three-body__dot:after {
-    content: '';
-    position: absolute;
-    height: 0%;
-    width: 100%;
-    padding-bottom: 100%;
-    background-color: var(--uib-color);
-    border-radius: 50%;
-  }
-
-  .three-body__dot:nth-child(1) {
-    bottom: 5%;
-    left: 0;
-    transform: rotate(60deg);
-    transform-origin: 50% 85%;
-  }
-
-  .three-body__dot:nth-child(1)::after {
-    bottom: 0;
-    left: 0;
-    animation: wobble1 var(--uib-speed) infinite ease-in-out;
-    animation-delay: calc(var(--uib-speed) * -0.3);
-  }
-
-  .three-body__dot:nth-child(2) {
-    bottom: 5%;
-    right: 0;
-    transform: rotate(-60deg);
-    transform-origin: 50% 85%;
-  }
-
-  .three-body__dot:nth-child(2)::after {
-    bottom: 0;
-    left: 0;
-    animation: wobble1 var(--uib-speed) infinite
-      calc(var(--uib-speed) * -0.15) ease-in-out;
-  }
-
-  .three-body__dot:nth-child(3) {
-    bottom: -5%;
-    left: 0;
-    transform: translateX(116.666%);
-  }
-
-  .three-body__dot:nth-child(3)::after {
-    top: 0;
-    left: 0;
-    animation: wobble2 var(--uib-speed) infinite ease-in-out;
-  }
-
-  @keyframes spin78236 {
-    0% {
-      transform: rotate(0deg);
-    }
-
-    100% {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes wobble1 {
-    0%,
-    100% {
-      transform: translateY(0%) scale(1);
-      opacity: 1;
-    }
-
-    50% {
-      transform: translateY(-66%) scale(0.65);
-      opacity: 0.8;
-    }
-  }
-
-  @keyframes wobble2 {
-    0%,
-    100% {
-      transform: translateY(0%) scale(1);
-      opacity: 1;
-    }
-
-    50% {
-      transform: translateY(66%) scale(0.65);
-      opacity: 0.8;
-    }
-  }
-`;
+});
 
 export default Loader;

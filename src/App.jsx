@@ -20,6 +20,7 @@ const router = createBrowserRouter(
       <Route path="/recipes" element={<Recipes />} />
       <Route path="/recipes/:id" element={<MealDetails />} />
       <Route path="/contact" element={<Contact />} />
+      <Route path="*" element={<Error />} />
     </Route>
   )
 )

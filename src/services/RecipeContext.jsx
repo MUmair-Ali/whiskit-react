@@ -3,225 +3,245 @@ import { createContext, useCallback, useEffect, useMemo, useReducer, useTransiti
 import { getMealCategories, getMealRecipe, getMealsRecipes } from "./ApiData";
 
 const initialState = {
-    recipes: [],
-    recipe: null,
-    search: '',
-    hasSearched: false,
-    categories: [],
-    selectedCategory: 'All',
-    order: '',
-    show: false,
-    isLoading: false,
-    error: null
-}
+  recipes: [],
+  recipe: null,
+  search: '',
+  hasSearched: false,
+  categories: [],
+  selectedCategory: 'All',
+  order: '',
+  show: false,
+  isLoading: false,
+  isDetailLoading: false,
+  error: null,
+};
 
 const recipeReducer = (state, action) => {
-    switch(action.type){
-        case "SET_RECIPES":
-            return {
-                ...state,
-                recipes: action.payload,
-                isLoading: false,
-                error: null
-            }
-        case "SET_RECIPE":
-            return {
-                ...state,
-                recipe: action.payload,
-                isLoading: false,
-                error: null
-            }
-        case "SET_SEARCH":
-            return {
-                ...state,
-                search: action.payload
-            }
-        case "SET_HAS_SEARCHED":
-            return {
-                ...state,
-                hasSearched: action.payload
-            }
-        case "SET_CATEGORIES":
-            return {
-                ...state,
-                categories: action.payload,
-                isLoading: false,
-                error: null
-            }
-        case "SET_SELECTED_CATEGORY":
-            return {
-                ...state,
-                selectedCategory: action.payload
-            }
-        case "SET_ORDER":
-            return {
-                ...state,
-                order: action.payload
-            }
-        case "SET_SHOW":
-            return {
-                ...state,
-                show: action.payload
-            }
-        case "SET_LOADING":
-            return {
-                ...state,
-                isLoading: true,
-                error: null
-            }
-        case "SET_ERROR":
-            return {
-                ...state,
-                error: action.payload,
-                isLoading: false
-            }
-        default:
-            return state;
+  switch (action.type) {
+    case "SET_RECIPES":
+      return {
+        ...state,
+        recipes: Array.isArray(action.payload) ? action.payload : [],
+        isLoading: false,
+        error: null,
+      };
+    case "SET_RECIPE":
+      return {
+        ...state,
+        recipe: action.payload || null,
+        isDetailLoading: false,
+        error: null,
+      };
+    case "SET_SEARCH":
+      return {
+        ...state,
+        search: action.payload,
+      };
+    case "SET_HAS_SEARCHED":
+      return {
+        ...state,
+        hasSearched: action.payload,
+      };
+    case "SET_CATEGORIES":
+      return {
+        ...state,
+        categories: Array.isArray(action.payload) ? action.payload : [],
+        error: null,
+      };
+    case "SET_SELECTED_CATEGORY":
+      return {
+        ...state,
+        selectedCategory: action.payload,
+      };
+    case "SET_ORDER":
+      return {
+        ...state,
+        order: action.payload,
+      };
+    case "SET_SHOW":
+      return {
+        ...state,
+        show: action.payload,
+      };
+    case "SET_LOADING":
+      return {
+        ...state,
+        isLoading: true,
+        error: null,
+      };
+    case "SET_DETAIL_LOADING":
+      return {
+        ...state,
+        isDetailLoading: true,
+        recipe: null,
+        error: null,
+      };
+    case "SET_ERROR":
+      return {
+        ...state,
+        error: action.payload,
+        isLoading: false,
+        isDetailLoading: false,
+      };
+    default:
+      return state;
+  }
+};
+
+export const RecipeContext = createContext();
+
+export const RecipeProvider = ({ children }) => {
+  const [state, dispatch] = useReducer(recipeReducer, initialState);
+  const [isPending, startTransition] = useTransition();
+
+  const fetchRecipes = useCallback(async () => {
+    dispatch({ type: "SET_LOADING" });
+    try {
+      const res = await getMealsRecipes();
+      const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
+      startTransition(() => {
+        dispatch({ type: "SET_RECIPES", payload: meals });
+      });
+    } catch (error) {
+      dispatch({ type: "SET_ERROR", payload: error.message || "Unable to load recipes." });
     }
-}
+  }, []);
 
-export const RecipeContext = createContext()
+  useEffect(() => {
+    fetchRecipes();
+  }, [fetchRecipes]);
 
-export const RecipeProvider = ({children}) => {
+  const fetchRecipeByName = useCallback(async (name) => {
+    dispatch({ type: "SET_DETAIL_LOADING" });
+    try {
+      const cleaned = (name || "").trim();
+      const res = await getMealRecipe(encodeURIComponent(cleaned));
+      let meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
 
-    const [state, dispatch] = useReducer(recipeReducer, initialState)
-    const [isPending, startTransition] = useTransition()
+      if (meals.length === 0 && cleaned.includes(" ")) {
+        const parts = cleaned.split(/\s+/).filter(Boolean);
+        const fallbackTerm = parts[parts.length - 1];
+        if (fallbackTerm && fallbackTerm.length >= 3) {
+          const fallbackRes = await getMealRecipe(encodeURIComponent(fallbackTerm));
+          meals = Array.isArray(fallbackRes?.data?.meals) ? fallbackRes.data.meals : [];
+        }
+      }
 
-    // Fetch recipes
-    const fetchRecipes = useCallback(async () => {
-            dispatch({ type: "SET_LOADING" })
-           try {
-                const res = await getMealsRecipes()
-                startTransition(() => {
-                    dispatch({ type: "SET_RECIPES", payload: res.data.meals })
-                })
-            } catch (error) {
-                dispatch({ type: "SET_ERROR", payload: error.message })
-            }
-        } , [])
+      startTransition(() => {
+        dispatch({ type: "SET_RECIPE", payload: meals[0] || null });
+      });
+    } catch (error) {
+      dispatch({ type: "SET_ERROR", payload: error.message || "Unable to load recipe details." });
+    }
+  }, []);
 
-    useEffect(() => {
-        fetchRecipes()
-    }, [fetchRecipes])
+  const setSearchTerm = useCallback((term) => {
+    dispatch({ type: "SET_SEARCH", payload: term });
+  }, []);
 
-    //fetch individual recipe
-    const fetchRecipeByName = useCallback(async (name) => {
-        dispatch({ type: "SET_LOADING" })
-        try {
-            const res = await getMealRecipe(name)
+  const handleSearchedMeal = useCallback(
+    (searchTerm) => {
+      const trimmed = (searchTerm || "").trim();
+      dispatch({ type: "SET_SEARCH", payload: searchTerm });
+      if (trimmed !== "") {
+        dispatch({ type: "SET_LOADING" });
+        getMealRecipe(encodeURIComponent(trimmed))
+          .then((res) => {
+            const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
             startTransition(() => {
-                dispatch({ type: "SET_RECIPE", payload: res.data.meals[0] })
-            })
-        } catch (error) {
-            dispatch({ type: "SET_ERROR", payload: error.message })
-        }
-    } , [])
-
-    const setSearchTerm = useCallback((term) => {
-        dispatch({ type: "SET_SEARCH", payload: term })
-    }, [])
-
-    // Handle searched meal
-    const handleSearchedMeal = useCallback((searchTerm) => {
-
-        dispatch({ type: "SET_SEARCH", payload: searchTerm })
-        if (searchTerm.trim() !== '') {
-            dispatch({ type: "SET_LOADING" })
-            getMealRecipe(searchTerm)
-                .then(res => {
-                    startTransition(() => {
-                        dispatch({ type: "SET_RECIPES", payload: res.data.meals })
-                        dispatch({ type: "SET_HAS_SEARCHED", payload: true })
-                    })
-                    
-                })
-                .catch(error => {
-                    dispatch({ type: "SET_ERROR", payload: error.message })
-                })
-        } else {
-            fetchRecipes()
-            dispatch({ type: "SET_HAS_SEARCHED", payload: false })
-        }
-    }, [fetchRecipes])
-
-
-    //fetch categories
-    const fetchCategories = useCallback(async () => {
-        dispatch({ type: "SET_LOADING" })
-        try {
-            const res = await getMealCategories()
-            startTransition(() => {
-                dispatch({ type: "SET_CATEGORIES", payload: res.data.categories })
-            })
-        } catch (error) {
-            dispatch({ type: "SET_ERROR", payload: error.message })
-        }
-    }, [])
-
-    useEffect(() => {
-        fetchCategories()
-    }, [fetchCategories])
-
-    // Handle category selection
-    const handleCategorySelect = useCallback((category) => {
-        dispatch({ type: "SET_SELECTED_CATEGORY", payload: category })
-    }, [])
-
-    //catogory selected data
-    const filteredRecipes = useMemo(() => {
-        if (state.selectedCategory === 'All') {
-            return state.recipes;
-        }
-        return state.recipes.filter(recipe => recipe.strCategory === state.selectedCategory);
-    }, [state.recipes, state.selectedCategory]);
-
-    // Sort recipes based on order
-    const handleOrderChange = useCallback((order) => {
-
-        dispatch({ type: "SET_ORDER", payload: order });
-        const sortedRecipes = [...state.recipes].sort((a, b) => {
-                if (order === 'ASC') {
-                    return a.strMeal.localeCompare(b.strMeal);
-                } else {
-                    return b.strMeal.localeCompare(a.strMeal);
-                }
+              dispatch({ type: "SET_RECIPES", payload: meals });
+              dispatch({ type: "SET_HAS_SEARCHED", payload: true });
             });
-            dispatch({ type: "SET_RECIPES", payload: sortedRecipes });
+          })
+          .catch((error) => {
+            dispatch({ type: "SET_ERROR", payload: error.message || "Search failed." });
+          });
+      } else {
+        dispatch({ type: "SET_HAS_SEARCHED", payload: false });
+        dispatch({ type: "SET_SELECTED_CATEGORY", payload: "All" });
+        fetchRecipes();
+      }
+    },
+    [fetchRecipes]
+  );
 
-    }, [state.recipes]);
+  const fetchCategories = useCallback(async () => {
+    try {
+      const res = await getMealCategories();
+      const categories = Array.isArray(res?.data?.categories) ? res.data.categories : [];
+      startTransition(() => {
+        dispatch({ type: "SET_CATEGORIES", payload: categories });
+      });
+    } catch (error) {
+      dispatch({ type: "SET_ERROR", payload: error.message || "Unable to load categories." });
+    }
+  }, []);
 
-    // hamburger menu toggle
-    const handleButtonToggle = useCallback(() => {
-        dispatch({ type: "SET_SHOW", payload: !state.show });
-    }, [state.show]);
+  useEffect(() => {
+    fetchCategories();
+  }, [fetchCategories]);
 
-    const contextValues = useMemo(() => ({
-       state,
-       isPending,
-       filteredRecipes,
-       fetchRecipeByName,
-       handleCategorySelect,
-       fetchCategories,
-       handleOrderChange,
-       handleSearchedMeal,
-       setSearchTerm,
-       handleButtonToggle
-    }), [
-        state, 
-        isPending,
-        filteredRecipes,
-        fetchRecipeByName,
-        fetchCategories,
-        handleCategorySelect,
-        handleOrderChange,
-        handleSearchedMeal,
-        setSearchTerm,
-        handleButtonToggle
-    ])
+  const handleCategorySelect = useCallback((category) => {
+    dispatch({ type: "SET_SELECTED_CATEGORY", payload: category });
+  }, []);
 
-    return (
-        <RecipeContext.Provider value={contextValues}>
-            {children}
-        </RecipeContext.Provider>
-    )
-}
+  const filteredRecipes = useMemo(() => {
+    const safeRecipes = Array.isArray(state.recipes) ? state.recipes : [];
+    const byCategory =
+      state.selectedCategory === "All"
+        ? safeRecipes
+        : safeRecipes.filter((recipe) => recipe.strCategory === state.selectedCategory);
+
+    if (!state.order) return byCategory;
+    return [...byCategory].sort((a, b) =>
+      state.order === "ASC"
+        ? a.strMeal.localeCompare(b.strMeal)
+        : b.strMeal.localeCompare(a.strMeal)
+    );
+  }, [state.recipes, state.selectedCategory, state.order]);
+
+  const handleOrderChange = useCallback((order) => {
+    dispatch({ type: "SET_ORDER", payload: order });
+  }, []);
+
+  const handleButtonToggle = useCallback(() => {
+    dispatch({ type: "SET_SHOW", payload: !state.show });
+  }, [state.show]);
+
+  const setMenuOpen = useCallback((open) => {
+    dispatch({ type: "SET_SHOW", payload: open });
+  }, []);
+
+  const contextValues = useMemo(
+    () => ({
+      state,
+      isPending,
+      filteredRecipes,
+      fetchRecipes,
+      fetchRecipeByName,
+      handleCategorySelect,
+      fetchCategories,
+      handleOrderChange,
+      handleSearchedMeal,
+      setSearchTerm,
+      handleButtonToggle,
+      setMenuOpen,
+    }),
+    [
+      state,
+      isPending,
+      filteredRecipes,
+      fetchRecipes,
+      fetchRecipeByName,
+      fetchCategories,
+      handleCategorySelect,
+      handleOrderChange,
+      handleSearchedMeal,
+      setSearchTerm,
+      handleButtonToggle,
+      setMenuOpen,
+    ]
+  );
+
+  return <RecipeContext.Provider value={contextValues}>{children}</RecipeContext.Provider>;
+};
