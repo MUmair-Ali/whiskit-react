@@ -2,6 +2,7 @@ import { memo, useState } from 'react';
 import { CheckCircle2, Send } from 'lucide-react';
 import footerContent from '../api/footer.json';
 import { cookbookCoverImage } from '../services/editorialAssets';
+import SmoothImage from '../components/UI/SmoothImage';
 
 const Contact = memo(() => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -58,11 +59,10 @@ const Contact = memo(() => {
             </div>
 
             <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)] border border-[var(--border)]">
-              <img
+              <SmoothImage
                 src={cookbookCoverImage}
                 alt="Mortar and pestle with rosemary, olive branches, star anise, dried chilies, and flaky sea salt"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                eager
               />
             </div>
 

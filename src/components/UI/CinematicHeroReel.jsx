@@ -5,12 +5,22 @@ import { heroCinemaFrames } from '../../services/editorialAssets';
 // Full-bleed seamless culinary cinematography reel with lightweight ambient steam canvas
 const CinematicHeroReel = memo(({ activeIndex, onChangeIndex, paused }) => {
   const canvasRef = useRef(null);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+
+  useEffect(() => {
+    heroCinemaFrames.forEach((frame) => {
+      const img = new Image();
+      img.src = frame.src;
+    });
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return undefined;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
     const handler = (e) => setReducedMotion(e.matches);
     mq.addEventListener?.('change', handler);
     return () => mq.removeEventListener?.('change', handler);
@@ -99,14 +109,14 @@ const CinematicHeroReel = memo(({ activeIndex, onChangeIndex, paused }) => {
 
   return (
     <div className="hero-reel-layer absolute inset-0 overflow-hidden bg-[#1e1a15]">
-      <AnimatePresence mode="sync">
+      <AnimatePresence mode="sync" initial={false}>
         <motion.div
           key={current.src}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.45, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute inset-0"
+          transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+          className="absolute inset-0 will-change-opacity"
         >
           <img
             src={current.src}

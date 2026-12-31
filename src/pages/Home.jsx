@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { RecipeContext } from '../services/RecipeContext';
 import CinematicHeroReel from '../components/UI/CinematicHeroReel';
+import SmoothImage from '../components/UI/SmoothImage';
 import { SteamWispIcon, WhiskIcon } from '../components/UI/CulinaryIcons';
 import {
   cookbookCoverImage,
@@ -104,32 +105,13 @@ const Home = memo(() => {
         },
       });
 
-      // Scroll-triggered organic image masks (like unfolding cookbook plates)
-      gsap.utils.toArray('.ed-mask-reveal').forEach((frame) => {
-        gsap.fromTo(
-          frame,
-          { clipPath: 'inset(9% 0% 7% 0% round 3px)' },
-          {
-            clipPath: 'inset(0% 0% 0% 0% round 3px)',
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: frame,
-              start: 'top 86%',
-              end: 'top 36%',
-              scrub: 0.78,
-            },
-          }
-        );
-      });
-
-      // Restrained parallax inside framed photography
+      // Subtle scroll-linked parallax only — never locks images at opacity:0 or clipped on route return
       gsap.utils.toArray('.ed-parallax-slow').forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: -5, scale: 1.08, force3D: true },
+          { yPercent: -4, force3D: true },
           {
-            yPercent: 5,
-            scale: 1.02,
+            yPercent: 4,
             force3D: true,
             ease: 'none',
             scrollTrigger: {
@@ -145,9 +127,9 @@ const Home = memo(() => {
       // Opposing parallax for layered culinary still
       gsap.fromTo(
         '.ed-layer-float',
-        { y: 26, force3D: true },
+        { y: 20, force3D: true },
         {
-          y: -26,
+          y: -20,
           force3D: true,
           ease: 'none',
           scrollTrigger: {
@@ -159,21 +141,11 @@ const Home = memo(() => {
         }
       );
 
-      // Editorial copy reveal
-      gsap.utils.toArray('.ed-reveal').forEach((el) => {
-        gsap.from(el, {
-          y: 26,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 86%',
-            once: true,
-          },
-        });
+      // Refresh safely after route transition settles
+      const rId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
       });
+      return () => window.cancelAnimationFrame(rId);
     }, container);
 
     return () => ctx.revert();
@@ -333,21 +305,20 @@ const Home = memo(() => {
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Layered printed-cookbook plate composition */}
           <div className="lg:col-span-6 relative pb-12 sm:pb-16 pr-4 sm:pr-12">
-            <div className="ed-mask-reveal overflow-hidden rounded-[3px] aspect-[3/4] bg-[var(--surface)] max-w-[450px]">
-              <img
+            <div className="overflow-hidden rounded-[3px] aspect-[3/4] bg-[var(--surface)] max-w-[450px]">
+              <SmoothImage
                 src={cookbookCoverImage}
                 alt="Mortar and pestle surrounded by star anise, dried chilies, rosemary, olive leaves, and flaky salt on warm limestone"
-                className="ed-parallax-slow w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                eager
+                wrapperClassName="ed-parallax-slow"
               />
             </div>
 
             <div className="ed-layer-float hidden sm:block absolute bottom-0 right-0 w-[52%] overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface-pure)] border-[6px] border-[var(--bg)] shadow-[0_14px_38px_rgba(41,40,32,0.14)]">
-              <img
+              <SmoothImage
                 src={editorialPrepImage}
                 alt="Fresh heirloom tomatoes, basil, sage, olive oil, and flaky sea salt prepared on a counter"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                eager
               />
             </div>
           </div>
@@ -457,13 +428,14 @@ const Home = memo(() => {
                       to={`/recipes/${encodeURIComponent(dish.name)}`}
                       className="block group"
                     >
-                      <div className="ed-mask-reveal overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--bg)]">
-                        <img
+                      <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
+                        <SmoothImage
                           src={dish.image}
                           alt={dish.name}
-                          loading="lazy"
-                          className="ed-parallax-slow w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-                          referrerPolicy="no-referrer"
+                          fallbackTitle={dish.name}
+                          eager
+                          wrapperClassName="ed-parallax-slow"
+                          className="group-hover:scale-[1.045]"
                         />
                       </div>
                     </NavLink>

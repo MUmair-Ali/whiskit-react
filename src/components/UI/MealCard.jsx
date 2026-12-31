@@ -1,10 +1,10 @@
-import { memo, useContext, useState } from 'react';
+import { memo, useContext } from 'react';
 import { NavLink } from 'react-router-dom';
 import { ArrowRight, Bookmark } from 'lucide-react';
 import { RecipeContext } from '../../services/RecipeContext';
+import SmoothImage from './SmoothImage';
 
 const MealCard = memo(({ recipe, index }) => {
-  const [imgError, setImgError] = useState(false);
   const { isFavorite, toggleFavorite } = useContext(RecipeContext);
   const saved = isFavorite(recipe.idMeal);
 
@@ -30,22 +30,13 @@ const MealCard = memo(({ recipe, index }) => {
           to={`/recipes/${encodeURIComponent(recipe.idMeal || recipe.strMeal)}`}
           className="block overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]"
         >
-          {!imgError && recipe.strMealThumb ? (
-            <img
-              src={recipe.strMealThumb}
-              alt={recipe.strMeal}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              onError={() => setImgError(true)}
-              className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center p-6 text-center bg-[var(--surface)]">
-              <span className="font-display text-[1.2rem] text-[var(--ink-secondary)]">
-                {recipe.strMeal}
-              </span>
-            </div>
-          )}
+          <SmoothImage
+            src={recipe.strMealThumb}
+            alt={recipe.strMeal}
+            fallbackTitle={recipe.strMeal}
+            eager
+            className="group-hover:scale-[1.045]"
+          />
         </NavLink>
 
         <button

@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import Loader from '../UI/Loader';
 import MealCard from '../UI/MealCard';
+import SmoothImage from '../UI/SmoothImage';
 import { ChefKnifeIcon, FryingPanIcon } from '../UI/CulinaryIcons';
 import { RecipeContext } from '../../services/RecipeContext';
 import { MOTION } from '../../services/motionTokens';
@@ -348,21 +349,13 @@ const MealDetails = memo(() => {
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <figure className="lg:col-span-6 space-y-2.5">
             <div className="overflow-hidden rounded-[3px] aspect-[4/3] lg:h-full lg:aspect-auto bg-[var(--surface)] border border-[var(--border)]">
-              {!imgError && strMealThumb ? (
-                <img
-                  src={strMealThumb}
-                  alt={strMeal}
-                  referrerPolicy="no-referrer"
-                  onError={() => setImgError(true)}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center p-8 text-center">
-                  <span className="font-display text-[1.75rem] text-[var(--ink-secondary)]">
-                    {strMeal}
-                  </span>
-                </div>
-              )}
+              <SmoothImage
+                src={!imgError ? strMealThumb : ''}
+                alt={strMeal}
+                fallbackTitle={strMeal}
+                eager
+                onError={() => setImgError(true)}
+              />
             </div>
             <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">
               Plate — {strMeal}{strArea ? `, ${strArea}` : ''}

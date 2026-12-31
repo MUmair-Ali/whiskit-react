@@ -5,6 +5,7 @@ import footerContent from '../../api/footer.json';
 import { RecipeContext } from '../../services/RecipeContext';
 import { footerSpreadImage } from '../../services/editorialAssets';
 import { BookmarkRibbonIcon } from '../UI/CulinaryIcons';
+import SmoothImage from '../UI/SmoothImage';
 
 const FOOTER_NAV = [
   { label: 'Home', to: '/' },
@@ -74,12 +75,10 @@ const Footer = memo(() => {
 
           <figure className="lg:col-span-6 space-y-2.5">
             <div className="overflow-hidden rounded-[3px] aspect-[16/10] bg-[var(--bg)] border border-[var(--border)]">
-              <img
+              <SmoothImage
                 src={footerSpreadImage}
                 alt="Sunlit linen kitchen table with torn sourdough bread, stoneware bowls, olive oil carafe, and fresh thyme"
-                loading="lazy"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                eager
               />
             </div>
             <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">

@@ -94,6 +94,16 @@ const Navbar = memo(() => {
   const [bookSearch, setBookSearch] = useState('');
   const [scrollPct, setScrollPct] = useState(0);
 
+  // Preload menu book preview photographs so hover plate turns are instant and seamless
+  useEffect(() => {
+    NAV_ITEMS.forEach((item) => {
+      if (item.preview) {
+        const img = new Image();
+        img.src = item.preview;
+      }
+    });
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       const total = document.documentElement.scrollHeight - window.innerHeight;

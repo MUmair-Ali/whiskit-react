@@ -10,6 +10,7 @@ import {
   editorialPrepImage,
 } from '../services/editorialAssets';
 import { WhiskIcon } from '../components/UI/CulinaryIcons';
+import SmoothImage from '../components/UI/SmoothImage';
 
 const About = memo(() => {
   return (
@@ -39,11 +40,10 @@ const About = memo(() => {
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <figure className="lg:col-span-7 space-y-2.5">
             <div className="overflow-hidden rounded-[3px] aspect-[16/10] bg-[var(--surface)] border border-[var(--border)]">
-              <img
+              <SmoothImage
                 src={editorialCraftImage}
                 alt="Artisan kitchen workbench with stoneware bowl, saffron, star anise, and fresh sage"
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
+                eager
               />
             </div>
             <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">
@@ -64,19 +64,17 @@ const About = memo(() => {
 
             <div className="pt-4 grid grid-cols-2 gap-4">
               <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
-                <img
+                <SmoothImage
                   src={editorialPrepImage}
                   alt="Fresh heirloom tomatoes, basil, sage, olive oil, and flaky sea salt"
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
+                  eager
                 />
               </div>
               <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
-                <img
+                <SmoothImage
                   src={cookbookCoverImage}
                   alt="Mortar and pestle with star anise, chilies, rosemary, and flaky salt"
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
+                  eager
                 />
               </div>
             </div>
@@ -110,11 +108,12 @@ const About = memo(() => {
                   className="flex flex-col gap-4 h-full"
                 >
                   <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--bg)]">
-                    <img
+                    <SmoothImage
                       src={dish.image}
                       alt={dish.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                      referrerPolicy="no-referrer"
+                      fallbackTitle={dish.name}
+                      eager
+                      className="group-hover:scale-[1.045]"
                     />
                   </div>
                   <div className="space-y-2 flex-1 flex flex-col">

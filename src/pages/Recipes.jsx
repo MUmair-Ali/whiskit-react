@@ -4,6 +4,7 @@ import { ArrowRight, Bookmark, History, Shuffle } from 'lucide-react';
 import Loader from '../components/UI/Loader';
 import MealCard from '../components/UI/MealCard';
 import SearchFilter from '../components/UI/SearchFilter';
+import SmoothImage from '../components/UI/SmoothImage';
 import { RecipeContext } from '../services/RecipeContext';
 
 const Recipes = memo(() => {
@@ -185,11 +186,12 @@ const Recipes = memo(() => {
                       to={`/recipes/${encodeURIComponent(leadRecipe.idMeal)}`}
                       className="block group overflow-hidden rounded-[3px] aspect-[16/10] bg-[var(--surface)]"
                     >
-                      <img
+                      <SmoothImage
                         src={leadRecipe.strMealThumb}
                         alt={leadRecipe.strMeal}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
+                        fallbackTitle={leadRecipe.strMeal}
+                        eager
+                        className="group-hover:scale-[1.035]"
                       />
                     </NavLink>
                     <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">
@@ -275,12 +277,12 @@ const Recipes = memo(() => {
                     className="group space-y-2"
                   >
                     <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
-                      <img
+                      <SmoothImage
                         src={item.strMealThumb}
                         alt={item.strMeal}
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
+                        fallbackTitle={item.strMeal}
+                        eager
+                        className="group-hover:scale-[1.05]"
                       />
                     </div>
                     <p className="text-[0.875rem] font-medium leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors line-clamp-2">
