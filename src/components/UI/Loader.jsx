@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { CookingPotIcon } from './CulinaryIcons';
 
 const Loader = memo(({ label = 'Preparing recipes…' }) => {
   return (
@@ -7,28 +8,27 @@ const Loader = memo(({ label = 'Preparing recipes…' }) => {
       role="status"
       aria-live="polite"
     >
-      <svg
-        viewBox="0 0 64 64"
-        className="w-11 h-11 ed-stir-ring"
-        aria-hidden="true"
-      >
-        <circle
-          cx="32"
-          cy="32"
-          r="25"
-          fill="none"
-          stroke="#e4e1d8"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M32 7 A25 25 0 0 1 57 32"
-          fill="none"
-          stroke="#b85c38"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-      <span className="text-[0.875rem] font-medium text-[var(--ink-secondary)] tracking-[0.02em]">
+      <div className="relative w-14 h-14 flex items-center justify-center">
+        <svg viewBox="0 0 64 64" className="absolute inset-0 w-full h-full ed-stir-ring" aria-hidden="true">
+          <circle
+            cx="32"
+            cy="32"
+            r="27"
+            fill="none"
+            stroke="#e4ded2"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M32 5 A27 27 0 0 1 59 32"
+            fill="none"
+            stroke="#a64f32"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+        <CookingPotIcon className="w-5 h-5 text-[var(--ink)]" />
+      </div>
+      <span className="text-[0.9rem] font-medium text-[var(--ink-secondary)]">
         {label}
       </span>
     </div>

@@ -1,47 +1,60 @@
 @import "tailwindcss";
 
 :root {
-  /* Strict Light Editorial Cooking Palette */
-  --bg: #f8f7f2;
-  --surface: #efeee7;
+  /* Whiskit! Digital Cookbook Color System */
+  --bg: #f7f5ef;
+  --surface: #eeeae0;
   --surface-pure: #ffffff;
-  --ink: #20221e;
-  --ink-secondary: #5c5e56;
-  --ink-muted: #72736a;
-  --border: #e4e1d8;
-  --border-strong: #cfcac0;
-  --accent: #b85c38;
-  --accent-deep: #964628;
-  --accent-soft: rgba(184, 92, 56, 0.1);
-  --olive: #68735b;
-  --olive-deep: #4e5743;
-  --olive-soft: rgba(120, 129, 106, 0.14);
+  --surface-paper: #faf8f3;
+  --ink: #292820;
+  --ink-secondary: #5f5a50;
+  --ink-muted: #6e695f;
+  --border: #e4ded2;
+  --border-strong: #cdc5b5;
+
+  /* Strategic Culinary Accents */
+  --accent: #a64f32;
+  --accent-deep: #873d24;
+  --accent-soft: rgba(166, 79, 50, 0.11);
+  --olive: #737b55;
+  --olive-deep: #555c3e;
+  --olive-soft: rgba(115, 123, 85, 0.13);
+  --saffron: #d9a65b;
+  --saffron-soft: rgba(217, 166, 91, 0.18);
+
+  /* Cookbook Cover & Water Tokens */
+  --cloth-cover: #343028;
+  --cloth-spine: #26221c;
+  --water-deep: #48635d;
+  --water-mid: #6d8982;
+  --water-foam: #eaf0ed;
 
   /* Layout metrics */
-  --rail-w: 76px;
+  --rail-w: 74px;
   --topbar-h: 64px;
 
   /* Typography */
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Urbanist', system-ui, -apple-system, sans-serif;
 
-  /* Cooking-inspired editorial easing curves */
+  /* Cooking-Inspired Motion Curves */
   --ease-pour: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-page: cubic-bezier(0.68, 0, 0.24, 1);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme {
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Urbanist', system-ui, -apple-system, sans-serif;
-  --color-bg: #f8f7f2;
-  --color-surface: #efeee7;
+  --color-bg: #f7f5ef;
+  --color-surface: #eeeae0;
   --color-pure: #ffffff;
-  --color-ink: #20221e;
-  --color-ink-secondary: #5c5e56;
-  --color-accent: #b85c38;
-  --color-olive: #68735b;
-  --color-border-warm: #e4e1d8;
+  --color-ink: #292820;
+  --color-ink-secondary: #5f5a50;
+  --color-accent: #a64f32;
+  --color-olive: #737b55;
+  --color-saffron: #d9a65b;
+  --color-border-warm: #e4ded2;
 }
 
 @layer base {
@@ -78,7 +91,7 @@
   }
 
   ::selection {
-    background-color: rgba(184, 92, 56, 0.18);
+    background-color: rgba(166, 79, 50, 0.18);
     color: var(--ink);
   }
 }
@@ -107,66 +120,12 @@ html.lenis body {
   padding-right: clamp(1.25rem, 4vw, 3.75rem);
 }
 
-/* Buttons — refined editorial silhouettes */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 46px;
-  padding: 0.75rem 1.85rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  color: #fffdfa;
-  background-color: var(--ink);
-  border: 1px solid var(--ink);
-  border-radius: 9999px;
-  transition: background-color 220ms var(--ease-settle),
-              border-color 220ms var(--ease-settle),
-              transform 220ms var(--ease-settle);
-}
-
-.btn-primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  transform: translateY(-1px);
-}
-
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-.btn-accent {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  min-height: 46px;
-  padding: 0.75rem 1.85rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  flex-shrink: 0;
-  color: #fffdfa;
-  background-color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 9999px;
-  transition: background-color 220ms var(--ease-settle),
-              border-color 220ms var(--ease-settle),
-              transform 220ms var(--ease-settle);
-}
-
-.btn-accent:hover {
-  background-color: var(--accent-deep);
-  border-color: var(--accent-deep);
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
+/* Tactile Cookbook Buttons — Page-uncover directional fill */
+.btn-primary,
+.btn-accent,
+.btn-secondary,
+.btn-light {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -175,21 +134,108 @@ html.lenis body {
   padding: 0.75rem 1.75rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   white-space: nowrap;
   flex-shrink: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  isolation: isolate;
+  cursor: pointer;
+  transition: color 240ms var(--ease-settle),
+              border-color 240ms var(--ease-settle),
+              transform 180ms var(--ease-settle);
+}
+
+.btn-primary::before,
+.btn-accent::before,
+.btn-secondary::before,
+.btn-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms var(--ease-pour);
+}
+
+.btn-primary:hover::before,
+.btn-accent:hover::before,
+.btn-secondary:hover::before,
+.btn-light:hover::before {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.btn-primary:active,
+.btn-accent:active,
+.btn-secondary:active,
+.btn-light:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  color: #fffcf6;
+  background-color: var(--ink);
+  border: 1px solid var(--ink);
+}
+.btn-primary::before {
+  background-color: var(--accent);
+}
+.btn-primary:hover {
+  border-color: var(--accent);
+}
+
+.btn-accent {
+  color: #fffcf6;
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-accent::before {
+  background-color: var(--ink);
+}
+.btn-accent:hover {
+  border-color: var(--ink);
+}
+
+.btn-secondary {
   color: var(--ink);
   background-color: transparent;
   border: 1px solid var(--border-strong);
-  border-radius: 9999px;
-  transition: border-color 220ms var(--ease-settle),
-              background-color 220ms var(--ease-settle),
-              color 220ms var(--ease-settle);
+}
+.btn-secondary::before {
+  background-color: var(--ink);
+}
+.btn-secondary:hover {
+  color: #fffcf6;
+  border-color: var(--ink);
 }
 
-.btn-secondary:hover {
-  border-color: var(--ink);
-  background-color: rgba(32, 34, 30, 0.04);
+.btn-light {
+  color: var(--ink);
+  background-color: #faf8f3;
+  border: 1px solid #faf8f3;
+}
+.btn-light::before {
+  background-color: var(--accent);
+}
+.btn-light:hover {
+  color: #fffcf6;
+  border-color: var(--accent);
+}
+
+/* Arrow slide micro-interaction inside buttons */
+.btn-primary svg:last-child,
+.btn-accent svg:last-child,
+.btn-secondary svg:last-child,
+.btn-light svg:last-child {
+  transition: transform 220ms var(--ease-settle);
+}
+.btn-primary:hover svg.btn-arrow,
+.btn-accent:hover svg.btn-arrow,
+.btn-secondary:hover svg.btn-arrow,
+.btn-light:hover svg.btn-arrow {
+  transform: translateX(3px);
 }
 
 /* Editorial underline link */
@@ -222,26 +268,163 @@ html.lenis body {
   transform-origin: left;
 }
 
-/* Vertical text utility for left editorial navigation rail */
-.writing-vertical {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+/* Paper grain overlay (ultra-subtle printed cookbook texture) */
+.paper-grain {
+  background-image: radial-gradient(rgba(41, 40, 32, 0.045) 0.65px, transparent 0.65px);
+  background-size: 14px 14px;
 }
 
-/* Subtle horizontal marquee ribbon */
+/* Book opening 3D stage helpers */
+.book-stage {
+  perspective: 1850px;
+}
+
+.book-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.book-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-spine-shadow {
+  background: linear-gradient(
+    90deg,
+    rgba(41, 40, 32, 0) 0%,
+    rgba(41, 40, 32, 0.06) 40%,
+    rgba(41, 40, 32, 0.16) 50%,
+    rgba(41, 40, 32, 0.05) 60%,
+    rgba(41, 40, 32, 0) 100%
+  );
+}
+
+.book-page-edges-right {
+  box-shadow:
+    3px 0 0 #ebe5d8,
+    4px 0 0 #ddd5c4,
+    7px 0 0 #efeae0,
+    8px 0 0 #d5ccba,
+    18px 20px 55px rgba(24, 21, 16, 0.34);
+}
+
+.book-page-edges-left {
+  box-shadow:
+    -3px 0 0 #ebe5d8,
+    -4px 0 0 #ddd5c4,
+    -7px 0 0 #efeae0,
+    -8px 0 0 #d5ccba,
+    -18px 20px 55px rgba(24, 21, 16, 0.28);
+}
+
+/* Boiling water wave & bubble keyframes */
+@keyframes whiskit-wave-a {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes whiskit-wave-b {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes whiskit-bubble {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-96px) scale(1.12);
+    opacity: 0;
+  }
+}
+
+.whiskit-wave-a {
+  animation: whiskit-wave-a 2.9s linear infinite;
+}
+
+.whiskit-wave-b {
+  animation: whiskit-wave-b 4.1s linear infinite;
+}
+
+.whiskit-bubble {
+  animation: whiskit-bubble 2.4s ease-in infinite;
+}
+
+/* Hero reel slow cinematic Ken Burns zoom/pan */
+@keyframes whiskit-kenburns-a {
+  0% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+  100% { transform: scale(1.11) translate3d(-1.5%, -1%, 0); }
+}
+
+@keyframes whiskit-kenburns-b {
+  0% { transform: scale(1.08) translate3d(1.5%, -0.5%, 0); }
+  100% { transform: scale(1.02) translate3d(-1%, 1%, 0); }
+}
+
+.hero-kb-a {
+  animation: whiskit-kenburns-a 9.5s ease-in-out alternate infinite;
+}
+
+.hero-kb-b {
+  animation: whiskit-kenburns-b 10.5s ease-in-out alternate infinite;
+}
+
+.hero-reel-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle rising steam hairlines */
+@keyframes ed-steam {
+  0% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.62;
+  }
+  100% {
+    transform: translateY(-14px);
+    opacity: 0;
+  }
+}
+
+.ed-steam-1 {
+  animation: ed-steam 3.1s ease-in-out infinite;
+}
+.ed-steam-2 {
+  animation: ed-steam 3.1s ease-in-out 0.9s infinite;
+}
+.ed-steam-3 {
+  animation: ed-steam 3.1s ease-in-out 1.8s infinite;
+}
+
+/* Gentle stirring circle for inline loading indicator */
+@keyframes ed-stir {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.ed-stir-ring {
+  animation: ed-stir 1.1s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
+}
+
+/* Horizontal editorial marquee ribbon */
 @keyframes ed-marquee {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }
 
 .ed-marquee-track {
   display: flex;
   width: max-content;
-  animation: ed-marquee 34s linear infinite;
+  animation: ed-marquee 38s linear infinite;
   will-change: transform;
 }
 
@@ -249,44 +432,23 @@ html.lenis body {
   animation-play-state: paused;
 }
 
-/* Gentle stirring circle for minimalist loading indicator */
-@keyframes ed-stir {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.ed-stir-ring {
-  animation: ed-stir 1.15s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
-}
-
-/* Subtle rising steam lines */
-@keyframes ed-steam {
-  0% {
-    transform: translateY(6px);
-    opacity: 0;
-  }
-  45% {
-    opacity: 0.55;
-  }
-  100% {
-    transform: translateY(-10px);
-    opacity: 0;
-  }
-}
-
-.ed-steam-1 {
-  animation: ed-steam 3.2s ease-in-out infinite;
-}
-.ed-steam-2 {
-  animation: ed-steam 3.2s ease-in-out 0.9s infinite;
+/* Vertical book-spine text utility for left navigation rail */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Reduced motion */
@@ -294,7 +456,13 @@ html.lenis body {
   .ed-marquee-track,
   .ed-stir-ring,
   .ed-steam-1,
-  .ed-steam-2 {
+  .ed-steam-2,
+  .ed-steam-3,
+  .whiskit-wave-a,
+  .whiskit-wave-b,
+  .whiskit-bubble,
+  .hero-kb-a,
+  .hero-kb-b {
     animation: none !important;
   }
   *, *::before, *::after {
@@ -304,7 +472,7 @@ html.lenis body {
   }
 }
 
-/* Print stylesheet for MealDetails recipe card */
+/* Print stylesheet for cookbook recipe spread */
 @media print {
   aside, header, footer, .no-print {
     display: none !important;

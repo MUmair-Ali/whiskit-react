@@ -1,20 +1,22 @@
 import { memo, useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { FiArrowUp, FiArrowUpRight } from 'react-icons/fi';
+import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import footerContent from '../../api/footer.json';
 import { RecipeContext } from '../../services/RecipeContext';
+import { footerSpreadImage } from '../../services/editorialAssets';
+import { BookmarkRibbonIcon } from '../UI/CulinaryIcons';
 
 const FOOTER_NAV = [
   { label: 'Home', to: '/' },
   { label: 'Discover Recipes', to: '/recipes' },
   { label: 'Saved Collection', to: '/recipes?view=saved' },
-  { label: 'About', to: '/about' },
+  { label: 'About Whiskit!', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
 
 const Footer = memo(() => {
-  const { state, handleCategorySelect } = useContext(RecipeContext);
-  const { categories } = state;
+  const { state, handleCategorySelect, handleAreaSelect } = useContext(RecipeContext);
+  const { categories, areas } = state;
   const navigate = useNavigate();
 
   const scrollToTop = () => {
@@ -26,33 +28,70 @@ const Footer = memo(() => {
     navigate('/recipes');
   };
 
+  const handleAreaClick = (areaName) => {
+    handleAreaSelect(areaName);
+    navigate('/recipes');
+  };
+
+  const displayCategories =
+    categories.length > 0
+      ? categories.slice(0, 8).map((c) => c.strCategory)
+      : ['Beef', 'Chicken', 'Dessert', 'Pasta', 'Seafood', 'Vegetarian'];
+
+  const displayAreas =
+    areas.length > 0
+      ? areas.slice(0, 6)
+      : ['Italian', 'Indian', 'Japanese', 'Mexican', 'French', 'Thai'];
+
   return (
-    <footer className="bg-[var(--surface)] text-[var(--ink)] border-t border-[var(--border)]">
+    <footer className="relative bg-[var(--surface)] text-[var(--ink)] border-t border-[var(--border-strong)] overflow-hidden">
+      {/* Subtle bookmark ribbon detail descending from top edge */}
+      <BookmarkRibbonIcon
+        className="absolute top-0 right-[8%] w-5 h-9 text-[var(--accent)] opacity-90 pointer-events-none"
+      />
+
       <div className="ed-container pt-16 md:pt-24 pb-12">
-        {/* Oversized Concluding Brand Composition */}
-        <div className="pb-14 border-b border-[var(--border-strong)] flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="space-y-4">
-            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent)]">
-              WhiskIt Editorial Journal
+        {/* Final Cookbook Spread: Oversized Closing Statement + Atmospheric Photography */}
+        <div className="pb-16 border-b border-[var(--border-strong)] grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="text-[0.875rem] font-semibold text-[var(--accent)]">
+              Colophon — Final Spread
+            </p>
+            <h2 className="font-display font-medium tracking-[-0.03em] leading-[1.02] text-[clamp(2.4rem,4.6vw,3.9rem)]">
+              Cook well, share{' '}
+              <span className="italic text-[var(--accent)]">generously.</span>
+            </h2>
+            <p className="text-[1.05rem] leading-[1.7] text-[var(--ink-secondary)] max-w-[42ch]">
+              Thank you for cooking with Whiskit!. Keep exploring new regional kitchens, bookmark dishes you return to, and make every page your own.
             </p>
             <NavLink
               to="/"
-              className="font-display font-medium tracking-[-0.04em] leading-[0.9] text-[clamp(3.6rem,9.5vw,8rem)] text-[var(--ink)] hover:text-[var(--accent)] transition-colors block"
+              className="font-display font-medium tracking-[-0.04em] leading-[0.9] text-[clamp(3.2rem,7.2vw,6.2rem)] text-[var(--ink)] hover:text-[var(--accent)] transition-colors inline-block pt-2"
             >
-              WhiskIt<span className="italic text-[var(--accent)]">.</span>
+              Whiskit<span className="italic text-[var(--accent)]">!</span>
             </NavLink>
           </div>
-          <p className="text-[1.02rem] leading-[1.68] text-[var(--ink-secondary)] max-w-sm lg:pb-2">
-            Thoughtfully curated recipes, global food stories, and calm kitchen tools built for everyday cooks.
-          </p>
+
+          <figure className="lg:col-span-6 space-y-2.5">
+            <div className="overflow-hidden rounded-[3px] aspect-[16/10] bg-[var(--bg)] border border-[var(--border)]">
+              <img
+                src={footerSpreadImage}
+                alt="Sunlit linen kitchen table with torn sourdough bread, stoneware bowls, olive oil carafe, and fresh thyme"
+                loading="lazy"
+                className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+            <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">
+              Endplate — Until the next table is set
+            </figcaption>
+          </figure>
         </div>
 
-        {/* Navigation, Categories & Contact */}
+        {/* Printed Cookbook Directory */}
         <div className="py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-[var(--border)]">
           <div className="lg:col-span-3 space-y-4">
-            <p className="text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-              Explore
-            </p>
+            <p className="font-display italic text-[1.05rem] text-[var(--ink)]">Explore</p>
             <ul className="space-y-2.5">
               {FOOTER_NAV.map((item) => (
                 <li key={item.label}>
@@ -67,15 +106,10 @@ const Footer = memo(() => {
             </ul>
           </div>
 
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-              Categories
-            </p>
-            <div className="flex flex-wrap gap-x-5 gap-y-2.5">
-              {(categories.length > 0
-                ? categories.slice(0, 10).map((c) => c.strCategory)
-                : ['Beef', 'Chicken', 'Dessert', 'Pasta', 'Seafood', 'Vegetarian']
-              ).map((name) => (
+          <div className="lg:col-span-3 space-y-4">
+            <p className="font-display italic text-[1.05rem] text-[var(--ink)]">Categories</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {displayCategories.map((name) => (
                 <button
                   key={name}
                   type="button"
@@ -88,10 +122,24 @@ const Footer = memo(() => {
             </div>
           </div>
 
+          <div className="lg:col-span-2 space-y-4">
+            <p className="font-display italic text-[1.05rem] text-[var(--ink)]">Cuisines</p>
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {displayAreas.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  onClick={() => handleAreaClick(name)}
+                  className="ed-link text-[0.95rem] text-[var(--ink-secondary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                >
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="lg:col-span-4 space-y-4">
-            <p className="text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-[var(--ink-muted)]">
-              Contact
-            </p>
+            <p className="font-display italic text-[1.05rem] text-[var(--ink)]">Contact</p>
             <dl className="space-y-3">
               {footerContent.map((entry) => (
                 <div
@@ -110,7 +158,7 @@ const Footer = memo(() => {
 
         {/* Bottom Copyright & Utilities */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[0.875rem] text-[var(--ink-muted)]">
-          <p>&copy; {new Date().getFullYear()} WhiskIt. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Whiskit!. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <a
               href="https://github.com/MUmair-Ali"
@@ -119,7 +167,7 @@ const Footer = memo(() => {
               className="inline-flex items-center gap-1 text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
             >
               <span>M.Umair Ali</span>
-              <FiArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
             <button
               type="button"
@@ -127,7 +175,7 @@ const Footer = memo(() => {
               className="inline-flex items-center gap-1.5 text-[var(--ink)] hover:text-[var(--accent)] transition-colors whitespace-nowrap cursor-pointer"
             >
               <span>Back to top</span>
-              <FiArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
         </div>

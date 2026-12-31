@@ -1,50 +1,53 @@
 import { memo } from 'react';
 import { NavLink } from 'react-router-dom';
-import { FiArrowRight } from 'react-icons/fi';
+import { ArrowRight } from 'lucide-react';
 import factsData from '../api/facts.json';
 import dishesFactsData from '../api/dishesFacts.json';
 import {
+  cookbookCoverImage,
   curatedHighlights,
   editorialCraftImage,
   editorialPrepImage,
 } from '../services/editorialAssets';
+import { WhiskIcon } from '../components/UI/CulinaryIcons';
 
 const About = memo(() => {
   return (
-    <div className="bg-[var(--bg)] text-[var(--ink)]">
+    <div className="bg-[var(--bg)] paper-grain text-[var(--ink)]">
       {/* Editorial Intro */}
       <section className="py-16 md:py-24 border-b border-[var(--border)]">
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
           <div className="lg:col-span-7 space-y-5">
-            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent)]">
-              About WhiskIt
+            <p className="inline-flex items-center gap-2 text-[0.875rem] font-semibold text-[var(--accent)]">
+              <WhiskIcon className="w-4 h-4" />
+              <span>About Whiskit!</span>
             </p>
-            <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.04] text-[clamp(2.5rem,5.2vw,4.4rem)]">
+            <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.03] text-[clamp(2.5rem,5.2vw,4.4rem)]">
               Bringing the joy of cooking to every table.
             </h1>
           </div>
           <div className="lg:col-span-5">
             <p className="text-[1.0625rem] leading-[1.72] text-[var(--ink-secondary)]">
-              Welcome to WhiskIt—your editorial destination for culinary inspiration and dependable recipes. We believe food is more than sustenance; it is craft, culture, and a way to connect with the world.
+              Welcome to Whiskit!—an interactive digital cookbook crafted for curious cooks. We believe food is more than sustenance; it is craft, culture, and a way to connect across continents.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Editorial Photography & Story */}
+      {/* Story Spread */}
       <section className="py-16 md:py-26">
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <figure className="lg:col-span-7 space-y-2.5">
-            <div className="overflow-hidden rounded-[4px] aspect-[16/10] bg-[var(--surface)]">
+            <div className="overflow-hidden rounded-[3px] aspect-[16/10] bg-[var(--surface)] border border-[var(--border)]">
               <img
                 src={editorialCraftImage}
-                alt="Artisan kitchen workspace with stoneware bowl, saffron, star anise, and fresh sage"
+                alt="Artisan kitchen workbench with stoneware bowl, saffron, star anise, and fresh sage"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
             <figcaption className="text-[0.8125rem] font-display italic text-[var(--ink-muted)]">
-              Fig. 01 — Quiet prep on honed travertine before evening service
+              Plate 01 — Quiet prep on honed travertine before evening service
             </figcaption>
           </figure>
 
@@ -52,18 +55,26 @@ const About = memo(() => {
             <h2 className="font-display font-medium tracking-[-0.025em] leading-[1.12] text-[clamp(1.9rem,3vw,2.6rem)]">
               Our passion for global kitchens.
             </h2>
-            <p className="text-[1.05rem] leading-[1.78] text-[var(--ink-secondary)] first-letter:font-display first-letter:text-[3rem] first-letter:float-left first-letter:leading-[0.85] first-letter:mr-2.5 first-letter:mt-1 first-letter:text-[var(--accent)]">
-              Whether you are a seasoned chef or just starting your kitchen adventure, WhiskIt is built to guide and inspire every step. From quick weekday meals to indulgent weekend treats, our curated recipes meet every skill level and craving.
+            <p className="text-[1.05rem] leading-[1.78] text-[var(--ink-secondary)] first-letter:font-display first-letter:text-[3.1rem] first-letter:float-left first-letter:leading-[0.85] first-letter:mr-2.5 first-letter:mt-1 first-letter:text-[var(--accent)]">
+              Whether you are a seasoned cook or just starting your kitchen adventure, Whiskit! is built to guide and inspire every step. From quick weekday meals to slow weekend projects, our recipes meet every skill level and craving.
             </p>
             <p className="text-[1.02rem] leading-[1.72] text-[var(--ink-secondary)]">
-              From bustling street food stalls across Asia to neighbourhood cafes across Europe, we strive to capture the essence of each dish and share its story.
+              From bustling street food stalls across Asia to neighbourhood bakeries across Europe, we strive to capture the essence of each dish and share its story.
             </p>
 
-            <div className="pt-4">
-              <div className="overflow-hidden rounded-[4px] aspect-[4/3] bg-[var(--surface)]">
+            <div className="pt-4 grid grid-cols-2 gap-4">
+              <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
                 <img
                   src={editorialPrepImage}
                   alt="Fresh heirloom tomatoes, basil, sage, olive oil, and flaky sea salt"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
+              <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--surface)]">
+                <img
+                  src={cookbookCoverImage}
+                  alt="Mortar and pestle with star anise, chilies, rosemary, and flaky salt"
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -78,8 +89,8 @@ const About = memo(() => {
         <div className="ed-container">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-10 border-b border-[var(--border-strong)]">
             <div>
-              <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent)] mb-2">
-                Global Culinary Highlights
+              <p className="text-[0.875rem] font-semibold text-[var(--accent)] mb-2">
+                Global Highlights
               </p>
               <h2 className="font-display font-medium tracking-[-0.025em] text-[clamp(1.9rem,3.4vw,2.75rem)]">
                 Three iconic dishes to explore.
@@ -87,7 +98,7 @@ const About = memo(() => {
             </div>
             <NavLink to="/recipes" className="btn-secondary self-start sm:self-auto">
               <span>Explore Recipes</span>
-              <FiArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 btn-arrow" aria-hidden="true" />
             </NavLink>
           </div>
 
@@ -98,7 +109,7 @@ const About = memo(() => {
                   to={`/recipes/${encodeURIComponent(dish.name)}`}
                   className="flex flex-col gap-4 h-full"
                 >
-                  <div className="overflow-hidden rounded-[4px] aspect-[4/3] bg-[var(--bg)]">
+                  <div className="overflow-hidden rounded-[3px] aspect-[4/3] bg-[var(--bg)]">
                     <img
                       src={dish.image}
                       alt={dish.name}
@@ -119,8 +130,8 @@ const About = memo(() => {
                       {dish.highlight}
                     </p>
                     <span className="mt-auto pt-2 inline-flex items-center gap-1.5 text-[0.875rem] font-semibold text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                      <span>View Recipe</span>
-                      <FiArrowRight
+                      <span>Open Recipe</span>
+                      <ArrowRight
                         className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
                         aria-hidden="true"
                       />
@@ -133,11 +144,11 @@ const About = memo(() => {
         </div>
       </section>
 
-      {/* Fascinating Food Facts */}
+      {/* Margin Notes */}
       <section className="py-20 md:py-28 border-b border-[var(--border)]">
         <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-4 space-y-3">
-            <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--olive-deep)]">
+            <p className="text-[0.875rem] font-semibold text-[var(--olive-deep)]">
               Did You Know?
             </p>
             <h2 className="font-display font-medium tracking-[-0.025em] leading-[1.1] text-[clamp(1.85rem,3vw,2.5rem)]">
@@ -145,7 +156,7 @@ const About = memo(() => {
             </h2>
           </div>
 
-          <div className="lg:col-span-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          <div className="lg:col-span-8 divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {factsData.map((fact) => (
               <div key={fact.id} className="py-6 grid grid-cols-12 gap-4 items-baseline">
                 <span className="col-span-2 sm:col-span-1 font-display italic text-[1.2rem] font-medium text-[var(--accent)] tabular-nums">
@@ -165,7 +176,7 @@ const About = memo(() => {
         <div className="ed-container space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-3">
-              <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent)]">
+              <p className="text-[0.875rem] font-semibold text-[var(--accent)]">
                 World Dish Archive
               </p>
               <h2 className="font-display font-medium tracking-[-0.025em] leading-[1.1] text-[clamp(1.85rem,3.2vw,2.75rem)]">
@@ -177,7 +188,7 @@ const About = memo(() => {
             </p>
           </div>
 
-          <div className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
+          <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
             {dishesFactsData.map((dish, idx) => (
               <div
                 key={dish.name}
