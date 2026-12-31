@@ -2,18 +2,32 @@
 import { createContext, useCallback, useEffect, useMemo, useReducer, useTransition } from "react";
 import { getMealCategories, getMealRecipe, getMealsRecipes } from "./ApiData";
 
+const FAVORITES_KEY = "whiskit_saved_recipes_v1";
+
+function loadInitialFavorites() {
+  try {
+    const raw = localStorage.getItem(FAVORITES_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 const initialState = {
   recipes: [],
   recipe: null,
-  search: '',
+  search: "",
   hasSearched: false,
   categories: [],
-  selectedCategory: 'All',
-  order: '',
+  selectedCategory: "All",
+  order: "",
   show: false,
   isLoading: false,
   isDetailLoading: false,
   error: null,
+  favorites: loadInitialFavorites(),
 };
 
 const recipeReducer = (state, action) => {
@@ -33,15 +47,9 @@ const recipeReducer = (state, action) => {
         error: null,
       };
     case "SET_SEARCH":
-      return {
-        ...state,
-        search: action.payload,
-      };
+      return { ...state, search: action.payload };
     case "SET_HAS_SEARCHED":
-      return {
-        ...state,
-        hasSearched: action.payload,
-      };
+      return { ...state, hasSearched: action.payload };
     case "SET_CATEGORIES":
       return {
         ...state,
@@ -49,33 +57,15 @@ const recipeReducer = (state, action) => {
         error: null,
       };
     case "SET_SELECTED_CATEGORY":
-      return {
-        ...state,
-        selectedCategory: action.payload,
-      };
+      return { ...state, selectedCategory: action.payload };
     case "SET_ORDER":
-      return {
-        ...state,
-        order: action.payload,
-      };
+      return { ...state, order: action.payload };
     case "SET_SHOW":
-      return {
-        ...state,
-        show: action.payload,
-      };
+      return { ...state, show: action.payload };
     case "SET_LOADING":
-      return {
-        ...state,
-        isLoading: true,
-        error: null,
-      };
+      return { ...state, isLoading: true, error: null };
     case "SET_DETAIL_LOADING":
-      return {
-        ...state,
-        isDetailLoading: true,
-        recipe: null,
-        error: null,
-      };
+      return { ...state, isDetailLoading: true, recipe: null, error: null };
     case "SET_ERROR":
       return {
         ...state,
@@ -83,6 +73,8 @@ const recipeReducer = (state, action) => {
         isLoading: false,
         isDetailLoading: false,
       };
+    case "SET_FAVORITES":
+      return { ...state, favorites: action.payload };
     default:
       return state;
   }
@@ -200,6 +192,38 @@ export const RecipeProvider = ({ children }) => {
     );
   }, [state.recipes, state.selectedCategory, state.order]);
 
+  const toggleFavorite = useCallback(
+    (meal) => {
+      if (!meal || !meal.idMeal) return;
+      const exists = state.favorites.some((item) => item.idMeal === meal.idMeal);
+      const next = exists
+        ? state.favorites.filter((item) => item.idMeal !== meal.idMeal)
+        : [
+            {
+              idMeal: meal.idMeal,
+              strMeal: meal.strMeal,
+              strMealThumb: meal.strMealThumb,
+              strCategory: meal.strCategory,
+              strArea: meal.strArea,
+              strTags: meal.strTags || null,
+            },
+            ...state.favorites,
+          ];
+      dispatch({ type: "SET_FAVORITES", payload: next });
+      try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage quota errors
+      }
+    },
+    [state.favorites]
+  );
+
+  const isFavorite = useCallback(
+    (idMeal) => state.favorites.some((item) => item.idMeal === idMeal),
+    [state.favorites]
+  );
+
   const handleOrderChange = useCallback((order) => {
     dispatch({ type: "SET_ORDER", payload: order });
   }, []);
@@ -226,6 +250,8 @@ export const RecipeProvider = ({ children }) => {
       setSearchTerm,
       handleButtonToggle,
       setMenuOpen,
+      toggleFavorite,
+      isFavorite,
     }),
     [
       state,
@@ -240,6 +266,8 @@ export const RecipeProvider = ({ children }) => {
       setSearchTerm,
       handleButtonToggle,
       setMenuOpen,
+      toggleFavorite,
+      isFavorite,
     ]
   );
 

@@ -1,7 +1,7 @@
 import { memo, useState } from 'react';
 import { FiCheckCircle, FiSend } from 'react-icons/fi';
 import footerContent from '../api/footer.json';
-import { editorialCraftImage } from '../services/editorialAssets';
+import { editorialHeroImage } from '../services/editorialAssets';
 
 const Contact = memo(() => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
@@ -41,33 +41,32 @@ const Contact = memo(() => {
   };
 
   return (
-    <div className="pt-[72px] min-h-screen bg-[var(--canvas)] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <section className="py-16 md:py-24">
-        <div className="editorial-container grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
-          {/* Left editorial intro + direct details */}
+        <div className="ed-container grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
           <div className="lg:col-span-5 space-y-10">
             <div className="space-y-5">
-              <p className="text-[0.875rem] font-medium text-[var(--saffron-deep)]">
+              <p className="text-[0.8125rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent)]">
                 Contact WhiskIt
               </p>
-              <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.06] text-[clamp(2.4rem,4.5vw,3.75rem)]">
-                Say hello or suggest a recipe.
+              <h1 className="font-display font-medium tracking-[-0.03em] leading-[1.05] text-[clamp(2.4rem,4.6vw,3.9rem)]">
+                Say hello or share a recipe idea.
               </h1>
-              <p className="text-[1.0625rem] leading-[1.7] text-[var(--ink-muted)] max-w-[42ch]">
-                Have a family dish you would love to see featured, feedback on a recipe, or a collaboration inquiry? Send us a note.
+              <p className="text-[1.0625rem] leading-[1.7] text-[var(--ink-secondary)] max-w-[42ch]">
+                Have a family dish you would love to see featured, feedback on a recipe, or a collaboration note? Write to us below.
               </p>
             </div>
 
-            <div className="overflow-hidden rounded-[6px] aspect-[16/10] bg-[var(--surface)]">
+            <div className="overflow-hidden rounded-[4px] aspect-[16/10] bg-[var(--surface)]">
               <img
-                src={editorialCraftImage}
-                alt="WhiskIt kitchen workbench"
+                src={editorialHeroImage}
+                alt="Warm sourdough tartines with whipped ricotta and honey"
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
 
-            <dl className="divide-y divide-[var(--hairline)] border-t border-b border-[var(--hairline)]">
+            <dl className="divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
               {footerContent.map((entry) => (
                 <div
                   key={entry.title}
@@ -82,16 +81,15 @@ const Contact = memo(() => {
             </dl>
           </div>
 
-          {/* Right validated form */}
           <div className="lg:col-span-7 lg:pl-10">
             {submitted ? (
-              <div className="p-10 md:p-14 rounded-[6px] bg-[var(--surface)] border border-[var(--hairline)] space-y-6">
-                <FiCheckCircle className="w-10 h-10 text-[var(--sage)]" aria-hidden="true" />
+              <div className="p-10 md:p-14 rounded-[4px] bg-[var(--surface)] border border-[var(--border)] space-y-6">
+                <FiCheckCircle className="w-10 h-10 text-[var(--olive-deep)]" aria-hidden="true" />
                 <h2 className="font-display text-[2rem] font-medium tracking-[-0.02em]">
                   Message received, {formData.name.trim()}.
                 </h2>
-                <p className="text-[1.0625rem] leading-[1.7] text-[var(--ink-muted)] max-w-[48ch]">
-                  Thank you for writing to WhiskIt. We will reply to{' '}
+                <p className="text-[1.0625rem] leading-[1.7] text-[var(--ink-secondary)] max-w-[48ch]">
+                  Thank you for writing to WhiskIt. We will respond to{' '}
                   <span className="font-medium text-[var(--ink)]">{formData.email.trim()}</span>{' '}
                   shortly.
                 </p>
@@ -99,14 +97,18 @@ const Contact = memo(() => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="editorial-btn-secondary"
+                    className="btn-secondary"
                   >
                     Send Another Message
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="space-y-7">
+              <form
+                onSubmit={handleSubmit}
+                noValidate
+                className="space-y-7 bg-[var(--surface-pure)] border border-[var(--border)] rounded-[4px] p-8 md:p-12"
+              >
                 <div className="space-y-2">
                   <label
                     htmlFor="contact-name"
@@ -121,10 +123,10 @@ const Contact = memo(() => {
                     value={formData.name}
                     onChange={handleChange('name')}
                     placeholder="Your full name"
-                    className={`w-full h-12 px-4 rounded-[6px] bg-[var(--surface-elevated)] border text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:outline-none transition-colors ${
+                    className={`w-full h-12 px-4 rounded-[4px] bg-[var(--bg)] border text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none transition-colors ${
                       errors.name
                         ? 'border-red-600 focus:border-red-600'
-                        : 'border-[var(--hairline-strong)] focus:border-[var(--saffron-deep)]'
+                        : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
                     }`}
                   />
                   {errors.name && (
@@ -148,10 +150,10 @@ const Contact = memo(() => {
                     value={formData.email}
                     onChange={handleChange('email')}
                     placeholder="you@example.com"
-                    className={`w-full h-12 px-4 rounded-[6px] bg-[var(--surface-elevated)] border text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:outline-none transition-colors ${
+                    className={`w-full h-12 px-4 rounded-[4px] bg-[var(--bg)] border text-[1rem] text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none transition-colors ${
                       errors.email
                         ? 'border-red-600 focus:border-red-600'
-                        : 'border-[var(--hairline-strong)] focus:border-[var(--saffron-deep)]'
+                        : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
                     }`}
                   />
                   {errors.email && (
@@ -175,10 +177,10 @@ const Contact = memo(() => {
                     value={formData.message}
                     onChange={handleChange('message')}
                     placeholder="Tell us about a recipe, idea, or question…"
-                    className={`w-full p-4 rounded-[6px] bg-[var(--surface-elevated)] border text-[1rem] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-subtle)] focus:outline-none transition-colors resize-y ${
+                    className={`w-full p-4 rounded-[4px] bg-[var(--bg)] border text-[1rem] leading-relaxed text-[var(--ink)] placeholder:text-[var(--ink-muted)] focus:outline-none transition-colors resize-y ${
                       errors.message
                         ? 'border-red-600 focus:border-red-600'
-                        : 'border-[var(--hairline-strong)] focus:border-[var(--saffron-deep)]'
+                        : 'border-[var(--border-strong)] focus:border-[var(--accent)]'
                     }`}
                   />
                   {errors.message && (
@@ -189,7 +191,7 @@ const Contact = memo(() => {
                 </div>
 
                 <div className="pt-2">
-                  <button type="submit" className="editorial-btn-primary">
+                  <button type="submit" className="btn-primary">
                     <FiSend className="w-4 h-4" aria-hidden="true" />
                     <span>Send Message</span>
                   </button>
