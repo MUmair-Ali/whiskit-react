@@ -94,12 +94,13 @@ const Home = memo(() => {
       // Restrained scroll-linked parallax on full-bleed hero reel
       gsap.to('.hero-reel-layer', {
         yPercent: 14,
+        force3D: true,
         ease: 'none',
         scrollTrigger: {
           trigger: '.hero-section',
           start: 'top top',
           end: 'bottom top',
-          scrub: true,
+          scrub: 0.5,
         },
       });
 
@@ -115,7 +116,7 @@ const Home = memo(() => {
               trigger: frame,
               start: 'top 86%',
               end: 'top 36%',
-              scrub: 0.55,
+              scrub: 0.78,
             },
           }
         );
@@ -125,16 +126,17 @@ const Home = memo(() => {
       gsap.utils.toArray('.ed-parallax-slow').forEach((el) => {
         gsap.fromTo(
           el,
-          { yPercent: -5, scale: 1.08 },
+          { yPercent: -5, scale: 1.08, force3D: true },
           {
             yPercent: 5,
             scale: 1.02,
+            force3D: true,
             ease: 'none',
             scrollTrigger: {
               trigger: el.parentElement,
               start: 'top bottom',
               end: 'bottom top',
-              scrub: true,
+              scrub: 0.65,
             },
           }
         );
@@ -143,15 +145,16 @@ const Home = memo(() => {
       // Opposing parallax for layered culinary still
       gsap.fromTo(
         '.ed-layer-float',
-        { y: 26 },
+        { y: 26, force3D: true },
         {
           y: -26,
+          force3D: true,
           ease: 'none',
           scrollTrigger: {
             trigger: '.story-composition',
             start: 'top bottom',
             end: 'bottom top',
-            scrub: true,
+            scrub: 0.75,
           },
         }
       );

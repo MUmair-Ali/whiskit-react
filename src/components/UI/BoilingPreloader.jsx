@@ -117,14 +117,17 @@ const BoilingPreloader = memo(({ onComplete }) => {
                   <path d="M46 58 L194 58 L194 114 C194 142 170 156 120 156 C70 156 46 142 46 114 Z" />
                 </clipPath>
 
-                {/* Clip for the animated liquid level */}
+                {/* Clip for the animated liquid level (GPU transform for silky 60fps motion) */}
                 <clipPath id="whiskit-water-level">
                   <rect
                     x="36"
-                    y={waterY}
+                    y="0"
                     width="168"
-                    height={170 - waterY}
-                    style={{ transition: 'y 420ms cubic-bezier(0.22, 1, 0.36, 1), height 420ms cubic-bezier(0.22, 1, 0.36, 1)' }}
+                    height="170"
+                    style={{
+                      transform: `translateY(${waterY}px)`,
+                      transition: 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
                   />
                 </clipPath>
 

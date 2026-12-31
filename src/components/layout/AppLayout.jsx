@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation, useNavigation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Lenis from 'lenis';
@@ -14,6 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
 const AppLayout = () => {
   const navigation = useNavigation();
   const { pathname, search } = useLocation();
+  const lenisRef = useRef(null);
   const [preloaderDone, setPreloaderDone] = useState(false);
   const routeKey = `${pathname}${search}`;
   const [reducedMotion, setReducedMotion] = useState(() =>
@@ -34,11 +35,12 @@ const AppLayout = () => {
     if (reducedMotion) return undefined;
 
     const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      wheelMultiplier: 0.94,
       smoothWheel: true,
-      touchMultiplier: 1.3,
+      touchMultiplier: 1.25,
     });
+    lenisRef.current = lenis;
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -51,15 +53,20 @@ const AppLayout = () => {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, [reducedMotion]);
 
-  // Scroll to top & refresh ScrollTrigger cleanly on route change
+  // Reset scroll cleanly via Lenis so page-turn transitions never fight scroll inertia
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
     const tRefresh = window.setTimeout(
       () => ScrollTrigger.refresh(),
-      reducedMotion ? 160 : 700
+      reducedMotion ? 160 : 720
     );
     return () => clearTimeout(tRefresh);
   }, [routeKey, reducedMotion]);
@@ -83,15 +90,15 @@ const AppLayout = () => {
         ) : (
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={`${pathname}${search}`}
+              key={routeKey}
               initial={
                 reducedMotion
                   ? { opacity: 1 }
                   : {
-                      opacity: 0.35,
-                      rotateY: 11,
-                      x: '2.5%',
-                      scale: 0.988,
+                      opacity: 0.28,
+                      rotateY: 10,
+                      x: '2.2%',
+                      scale: 0.99,
                     }
               }
               animate={{
@@ -104,36 +111,36 @@ const AppLayout = () => {
                 reducedMotion
                   ? { opacity: 0 }
                   : {
-                      opacity: 0.25,
-                      rotateY: -16,
-                      x: '-3.5%',
-                      scale: 0.984,
+                      opacity: 0.22,
+                      rotateY: -14,
+                      x: '-3%',
+                      scale: 0.986,
                     }
               }
               transition={{
-                duration: reducedMotion ? 0.01 : 0.56,
-                ease: [0.22, 1, 0.36, 1],
+                duration: reducedMotion ? 0.01 : 0.62,
+                ease: [0.19, 1, 0.22, 1],
               }}
               style={{ transformOrigin: 'left center' }}
-              className="w-full will-change-transform"
+              className="w-full will-change-transform transform-gpu"
             >
               <Outlet />
             </motion.div>
           </AnimatePresence>
         )}
 
-        {/* Sweeping translucent menu-book page leaf shadow during route turns */}
-        {!reducedMotion && (
+        {/* Silky sweeping menu-book page leaf during route turns (hidden beneath initial preloader) */}
+        {!reducedMotion && preloaderDone && (
           <motion.div
             key={`leaf-${routeKey}`}
             aria-hidden="true"
-            initial={{ x: '105%', opacity: 0.92 }}
-            animate={{ x: '-115%', opacity: 0.92 }}
-            transition={{ duration: 0.68, ease: [0.65, 0, 0.35, 1] }}
-            className="pointer-events-none fixed inset-y-0 left-0 right-0 lg:left-[var(--rail-w)] z-[95] flex"
+            initial={{ x: '105%', opacity: 0.94 }}
+            animate={{ x: '-115%', opacity: 0.94 }}
+            transition={{ duration: 0.72, ease: [0.65, 0, 0.35, 1] }}
+            className="pointer-events-none fixed inset-y-0 left-0 right-0 lg:left-[var(--rail-w)] z-[95] flex will-change-transform transform-gpu"
           >
-            <div className="w-[46%] h-full bg-gradient-to-r from-transparent via-[#292820]/16 to-[#292820]/26" />
-            <div className="w-[54%] h-full bg-[var(--surface-paper)] border-l border-[var(--border-strong)] shadow-[-24px_0_48px_rgba(41,40,32,0.2)] paper-grain" />
+            <div className="w-[46%] h-full bg-gradient-to-r from-transparent via-[#292820]/14 to-[#292820]/22" />
+            <div className="w-[54%] h-full bg-[var(--surface-paper)] border-l border-[var(--border-strong)] shadow-[-24px_0_48px_rgba(41,40,32,0.18)] paper-grain" />
           </motion.div>
         )}
       </main>
