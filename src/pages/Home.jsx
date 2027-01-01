@@ -47,6 +47,8 @@ const FEATURED_AREAS = [
   'Greek',
   'Spanish',
   'Turkish',
+  'Chinese',
+  'British',
 ];
 
 const Home = memo(() => {
@@ -174,7 +176,10 @@ const Home = memo(() => {
   };
 
   const activeFrame = heroCinemaFrames[heroIndex] || heroCinemaFrames[0];
-  const displayAreas = areas.length > 0 ? areas.slice(0, 12) : FEATURED_AREAS;
+  const displayAreas =
+    areas.length > 0
+      ? FEATURED_AREAS.filter((name) => areas.includes(name))
+      : FEATURED_AREAS;
   const displayCategories =
     categories.length > 0
       ? categories.slice(0, 10).map((c) => c.strCategory)

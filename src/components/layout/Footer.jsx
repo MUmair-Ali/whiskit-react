@@ -39,10 +39,11 @@ const Footer = memo(() => {
       ? categories.slice(0, 8).map((c) => c.strCategory)
       : ['Beef', 'Chicken', 'Dessert', 'Pasta', 'Seafood', 'Vegetarian'];
 
+  const popularAreas = ['Italian', 'Indian', 'Japanese', 'Mexican', 'French', 'Thai'];
   const displayAreas =
     areas.length > 0
-      ? areas.slice(0, 6)
-      : ['Italian', 'Indian', 'Japanese', 'Mexican', 'French', 'Thai'];
+      ? popularAreas.filter((name) => areas.includes(name))
+      : popularAreas;
 
   return (
     <footer className="relative bg-[var(--surface)] text-[var(--ink)] border-t border-[var(--border-strong)] overflow-hidden">

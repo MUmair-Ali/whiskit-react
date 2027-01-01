@@ -7,6 +7,7 @@ const SearchFilter = memo(() => {
     state,
     handleCategorySelect,
     handleAreaSelect,
+    resetFilters,
     handleOrderChange,
     handleSearchedMeal,
     setSearchTerm,
@@ -27,8 +28,7 @@ const SearchFilter = memo(() => {
     selectedCategory !== 'All' || selectedArea !== 'All' || hasSearched || order !== '';
 
   const handleResetAll = () => {
-    handleOrderChange('');
-    handleSearchedMeal('');
+    resetFilters();
   };
 
   return (

@@ -84,9 +84,9 @@ const MealDetails = memo(() => {
     }
   }, [id]);
 
-  const { state, isPending, fetchRecipeByName, isFavorite, toggleFavorite } =
+  const { state, fetchRecipeByName, isFavorite, toggleFavorite } =
     useContext(RecipeContext);
-  const { recipe, isDetailLoading, error, recipes } = state;
+  const { recipe, isDetailLoading, detailError, recipes } = state;
 
   const [checkedItems, setCheckedItems] = useState({});
   const [activeStep, setActiveStep] = useState(0);
@@ -200,7 +200,7 @@ const MealDetails = memo(() => {
     setTimerSeconds((prev) => Math.max(0, prev + deltaSeconds));
   };
 
-  if (isPending || isDetailLoading) {
+  if (isDetailLoading) {
     return (
       <div className="min-h-screen bg-[var(--bg)] py-16">
         <Loader label="Opening recipe spread…" />
@@ -208,13 +208,13 @@ const MealDetails = memo(() => {
     );
   }
 
-  if (error || !recipe) {
+  if (detailError || !recipe) {
     return (
       <div className="min-h-[75vh] bg-[var(--bg)] flex items-center justify-center px-6 py-16">
         <div className="text-center max-w-md space-y-5">
           <h1 className="font-display text-[2.25rem] font-medium">Recipe not found</h1>
           <p className="text-[var(--ink-secondary)] leading-relaxed">
-            {error || `We could not find a detailed recipe matching "${decodedId}".`}
+            {detailError || `We could not find a detailed recipe matching "${decodedId}".`}
           </p>
           <NavLink to="/recipes" className="btn-primary">
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />

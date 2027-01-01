@@ -15,10 +15,8 @@ const Recipes = memo(() => {
 
   const {
     state,
-    isPending,
     filteredRecipes,
-    handleSearchedMeal,
-    handleCategorySelect,
+    resetFilters,
     fetchRecipes,
     fetchRandomRecipe,
     isFavorite,
@@ -48,8 +46,7 @@ const Recipes = memo(() => {
   };
 
   const handleResetAll = () => {
-    handleCategorySelect('All');
-    handleSearchedMeal('');
+    resetFilters();
     setSearchParams({});
   };
 
@@ -146,7 +143,7 @@ const Recipes = memo(() => {
       {/* Editorial Content Spread */}
       <section className="py-14 md:py-20">
         <div className="ed-container space-y-16">
-          {viewMode === 'all' && (isPending || isLoading) ? (
+          {viewMode === 'all' && isLoading ? (
             <Loader label="Turning pages…" />
           ) : viewMode === 'all' && error ? (
             <div className="py-20 text-center max-w-md mx-auto space-y-5">

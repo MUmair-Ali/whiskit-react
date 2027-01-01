@@ -415,6 +415,23 @@ html.lenis body {
   animation: ed-stir 1.1s cubic-bezier(0.5, 0.15, 0.5, 0.85) infinite;
 }
 
+/* Warm cookbook paper shimmer for loading recipe photography */
+@keyframes whiskit-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.whiskit-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(238, 234, 224, 0.9) 25%,
+    rgba(250, 248, 243, 0.96) 50%,
+    rgba(238, 234, 224, 0.9) 75%
+  );
+  background-size: 200% 100%;
+  animation: whiskit-shimmer 1.6s ease-in-out infinite;
+}
+
 /* Horizontal editorial marquee ribbon */
 @keyframes ed-marquee {
   from { transform: translate3d(0, 0, 0); }

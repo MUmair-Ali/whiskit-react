@@ -1,5 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useCallback, useEffect, useMemo, useReducer, useTransition } from 'react';
+import { createContext, useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import {
   getMealAreas,
   getMealById,
@@ -13,6 +13,31 @@ import {
 
 const FAVORITES_KEY = 'whiskit_saved_recipes_v1';
 const RECENT_KEY = 'whiskit_recent_recipes_v1';
+
+// Generic words we avoid using as the sole fallback lookup term for multi-word titles
+const GENERIC_DISH_WORDS = new Set([
+  'chicken',
+  'beef',
+  'lamb',
+  'pork',
+  'fish',
+  'pizza',
+  'soup',
+  'salad',
+  'cake',
+  'bread',
+  'sauce',
+  'rice',
+  'with',
+  'and',
+  'the',
+]);
+
+const FEATURED_RECIPE_FALLBACK_IDS = {
+  'pizza margherita': '53014',
+  'chicken biryani': '52805',
+  'butter chicken': '52795',
+};
 
 function loadStorageList(key) {
   try {
@@ -48,6 +73,7 @@ const initialState = {
   isDetailLoading: false,
   initialLoaded: false,
   error: null,
+  detailError: null,
   favorites: loadStorageList(FAVORITES_KEY),
   recent: loadStorageList(RECENT_KEY),
 };
@@ -67,7 +93,7 @@ const recipeReducer = (state, action) => {
         ...state,
         recipe: action.payload || null,
         isDetailLoading: false,
-        error: null,
+        detailError: null,
       };
     case 'SET_SEARCH':
       return { ...state, search: action.payload };
@@ -94,14 +120,19 @@ const recipeReducer = (state, action) => {
     case 'SET_LOADING':
       return { ...state, isLoading: true, error: null };
     case 'SET_DETAIL_LOADING':
-      return { ...state, isDetailLoading: true, recipe: null, error: null };
+      return { ...state, isDetailLoading: true, recipe: null, detailError: null };
     case 'SET_ERROR':
       return {
         ...state,
         error: action.payload,
         isLoading: false,
-        isDetailLoading: false,
         initialLoaded: true,
+      };
+    case 'SET_DETAIL_ERROR':
+      return {
+        ...state,
+        detailError: action.payload,
+        isDetailLoading: false,
       };
     case 'SET_FAVORITES':
       return { ...state, favorites: action.payload };
@@ -116,7 +147,9 @@ export const RecipeContext = createContext();
 
 export const RecipeProvider = ({ children }) => {
   const [state, dispatch] = useReducer(recipeReducer, initialState);
-  const [isPending, startTransition] = useTransition();
+  const listReqIdRef = useRef(0);
+  const detailReqIdRef = useRef(0);
+  const areaToCountryRef = useRef({});
 
   const recordRecent = useCallback((meal) => {
     if (!meal || !meal.idMeal || !meal.strMeal) return;
@@ -134,14 +167,14 @@ export const RecipeProvider = ({ children }) => {
   }, []);
 
   const fetchRecipes = useCallback(async () => {
+    const reqId = ++listReqIdRef.current;
     dispatch({ type: 'SET_LOADING' });
     try {
-      const res = await getMealsRecipes();
-      const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
-      startTransition(() => {
-        dispatch({ type: 'SET_RECIPES', payload: meals });
-      });
+      const meals = await getMealsRecipes();
+      if (reqId !== listReqIdRef.current) return;
+      dispatch({ type: 'SET_RECIPES', payload: meals });
     } catch (error) {
+      if (reqId !== listReqIdRef.current) return;
       dispatch({ type: 'SET_ERROR', payload: error.message || 'Unable to load recipes.' });
     }
   }, []);
@@ -152,15 +185,32 @@ export const RecipeProvider = ({ children }) => {
 
   const fetchCategoriesAndAreas = useCallback(async () => {
     try {
-      const [catRes, areaRes] = await Promise.all([getMealCategories(), getMealAreas()]);
-      const categories = Array.isArray(catRes?.data?.categories) ? catRes.data.categories : [];
-      const areas = Array.isArray(areaRes?.data?.meals)
-        ? areaRes.data.meals.map((a) => a.strArea).filter((a) => a && a !== 'Unknown')
-        : [];
-      startTransition(() => {
-        dispatch({ type: 'SET_CATEGORIES', payload: categories });
-        dispatch({ type: 'SET_AREAS', payload: areas });
+      const [categories, rawAreas] = await Promise.all([getMealCategories(), getMealAreas()]);
+
+      const seen = new Set();
+      const dedupedAreas = [];
+      const areaMap = {};
+
+      rawAreas.forEach((entry) => {
+        const area = (entry?.strArea || '').trim();
+        const country = (entry?.strCountry || '').trim();
+        if (!area || area === 'Unknown') return;
+
+        if (country) {
+          areaMap[area] = country;
+          areaMap[area.toLowerCase()] = country;
+          areaMap[country.toLowerCase()] = country;
+        }
+
+        if (!seen.has(area)) {
+          seen.add(area);
+          dedupedAreas.push(area);
+        }
       });
+
+      areaToCountryRef.current = areaMap;
+      dispatch({ type: 'SET_CATEGORIES', payload: categories });
+      dispatch({ type: 'SET_AREAS', payload: dedupedAreas });
     } catch {
       // Categories and areas degrade gracefully without blocking recipes
     }
@@ -172,38 +222,55 @@ export const RecipeProvider = ({ children }) => {
 
   const fetchRecipeByName = useCallback(
     async (name) => {
+      const reqId = ++detailReqIdRef.current;
       dispatch({ type: 'SET_DETAIL_LOADING' });
       try {
         const cleaned = (name || '').trim();
         let meals = [];
 
         if (/^\d{4,7}$/.test(cleaned)) {
-          const byId = await getMealById(cleaned);
-          meals = Array.isArray(byId?.data?.meals) ? byId.data.meals : [];
+          meals = await getMealById(cleaned);
         } else {
-          const res = await getMealRecipe(encodeURIComponent(cleaned));
-          meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
+          meals = await getMealRecipe(cleaned);
+
+          if (meals.length === 0) {
+            const aliasId = FEATURED_RECIPE_FALLBACK_IDS[cleaned.toLowerCase()];
+            if (aliasId) {
+              meals = await getMealById(aliasId);
+            }
+          }
 
           if (meals.length === 0 && cleaned.includes(' ')) {
-            const parts = cleaned.split(/\s+/).filter(Boolean);
-            const fallbackTerm = parts[parts.length - 1];
-            if (fallbackTerm && fallbackTerm.length >= 3) {
-              const fallbackRes = await getMealRecipe(encodeURIComponent(fallbackTerm));
-              meals = Array.isArray(fallbackRes?.data?.meals) ? fallbackRes.data.meals : [];
+            const words = cleaned
+              .split(/\s+/)
+              .map((w) => w.replace(/[^a-zA-Z0-9'-]/g, ''))
+              .filter((w) => w.length >= 3);
+
+            // Try distinctive dish words first (e.g. "Margherita" before "Pizza", "Biryani" before "Chicken")
+            const distinctive = words.filter((w) => !GENERIC_DISH_WORDS.has(w.toLowerCase()));
+            const candidates = [...distinctive.reverse(), ...words.filter((w) => GENERIC_DISH_WORDS.has(w.toLowerCase()))];
+
+            for (const term of candidates) {
+              const found = await getMealRecipe(term);
+              if (found.length > 0) {
+                meals = found;
+                break;
+              }
             }
           }
         }
+
+        if (reqId !== detailReqIdRef.current) return;
 
         const picked = meals[0] || null;
         if (picked) {
           recordRecent(picked);
         }
-        startTransition(() => {
-          dispatch({ type: 'SET_RECIPE', payload: picked });
-        });
+        dispatch({ type: 'SET_RECIPE', payload: picked });
       } catch (error) {
+        if (reqId !== detailReqIdRef.current) return;
         dispatch({
-          type: 'SET_ERROR',
+          type: 'SET_DETAIL_ERROR',
           payload: error.message || 'Unable to load recipe details.',
         });
       }
@@ -213,9 +280,7 @@ export const RecipeProvider = ({ children }) => {
 
   const fetchRandomRecipe = useCallback(async () => {
     try {
-      const res = await getRandomMeal();
-      const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
-      return meals[0] || null;
+      return await getRandomMeal();
     } catch {
       return null;
     }
@@ -226,29 +291,29 @@ export const RecipeProvider = ({ children }) => {
   }, []);
 
   const handleSearchedMeal = useCallback(
-    (searchTerm) => {
+    async (searchTerm) => {
       const trimmed = (searchTerm || '').trim();
       dispatch({ type: 'SET_SEARCH', payload: searchTerm });
+
       if (trimmed !== '') {
+        const reqId = ++listReqIdRef.current;
         dispatch({ type: 'SET_SELECTED_CATEGORY', payload: 'All' });
         dispatch({ type: 'SET_SELECTED_AREA', payload: 'All' });
+        dispatch({ type: 'SET_HAS_SEARCHED', payload: true });
         dispatch({ type: 'SET_LOADING' });
-        getMealRecipe(encodeURIComponent(trimmed))
-          .then((res) => {
-            const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
-            startTransition(() => {
-              dispatch({ type: 'SET_RECIPES', payload: meals });
-              dispatch({ type: 'SET_HAS_SEARCHED', payload: true });
-            });
-          })
-          .catch((error) => {
-            dispatch({ type: 'SET_ERROR', payload: error.message || 'Search failed.' });
-          });
+        try {
+          const meals = await getMealRecipe(trimmed);
+          if (reqId !== listReqIdRef.current) return;
+          dispatch({ type: 'SET_RECIPES', payload: meals });
+        } catch (error) {
+          if (reqId !== listReqIdRef.current) return;
+          dispatch({ type: 'SET_ERROR', payload: error.message || 'Search failed.' });
+        }
       } else {
         dispatch({ type: 'SET_HAS_SEARCHED', payload: false });
         dispatch({ type: 'SET_SELECTED_CATEGORY', payload: 'All' });
         dispatch({ type: 'SET_SELECTED_AREA', payload: 'All' });
-        fetchRecipes();
+        await fetchRecipes();
       }
     },
     [fetchRecipes]
@@ -266,18 +331,18 @@ export const RecipeProvider = ({ children }) => {
         return;
       }
 
+      const reqId = ++listReqIdRef.current;
       dispatch({ type: 'SET_LOADING' });
       try {
-        const res = await getMealsByCategory(category);
-        const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
+        const meals = await getMealsByCategory(category);
+        if (reqId !== listReqIdRef.current) return;
         const annotated = meals.map((m) => ({
           ...m,
           strCategory: m.strCategory || category,
         }));
-        startTransition(() => {
-          dispatch({ type: 'SET_RECIPES', payload: annotated });
-        });
+        dispatch({ type: 'SET_RECIPES', payload: annotated });
       } catch (error) {
+        if (reqId !== listReqIdRef.current) return;
         dispatch({
           type: 'SET_ERROR',
           payload: error.message || `Unable to load ${category} recipes.`,
@@ -299,18 +364,20 @@ export const RecipeProvider = ({ children }) => {
         return;
       }
 
+      const reqId = ++listReqIdRef.current;
       dispatch({ type: 'SET_LOADING' });
       try {
-        const res = await getMealsByArea(area);
-        const meals = Array.isArray(res?.data?.meals) ? res.data.meals : [];
+        const mappedCountry =
+          areaToCountryRef.current[area] || areaToCountryRef.current[area.toLowerCase()];
+        const meals = await getMealsByArea(area, mappedCountry);
+        if (reqId !== listReqIdRef.current) return;
         const annotated = meals.map((m) => ({
           ...m,
           strArea: m.strArea || area,
         }));
-        startTransition(() => {
-          dispatch({ type: 'SET_RECIPES', payload: annotated });
-        });
+        dispatch({ type: 'SET_RECIPES', payload: annotated });
       } catch (error) {
+        if (reqId !== listReqIdRef.current) return;
         dispatch({
           type: 'SET_ERROR',
           payload: error.message || `Unable to load ${area} cuisine.`,
@@ -320,13 +387,22 @@ export const RecipeProvider = ({ children }) => {
     [fetchRecipes]
   );
 
+  const resetFilters = useCallback(async () => {
+    dispatch({ type: 'SET_SELECTED_CATEGORY', payload: 'All' });
+    dispatch({ type: 'SET_SELECTED_AREA', payload: 'All' });
+    dispatch({ type: 'SET_SEARCH', payload: '' });
+    dispatch({ type: 'SET_HAS_SEARCHED', payload: false });
+    dispatch({ type: 'SET_ORDER', payload: '' });
+    await fetchRecipes();
+  }, [fetchRecipes]);
+
   const filteredRecipes = useMemo(() => {
     const safeRecipes = Array.isArray(state.recipes) ? state.recipes : [];
     if (!state.order) return safeRecipes;
     return [...safeRecipes].sort((a, b) =>
       state.order === 'ASC'
-        ? a.strMeal.localeCompare(b.strMeal)
-        : b.strMeal.localeCompare(a.strMeal)
+        ? (a.strMeal || '').localeCompare(b.strMeal || '')
+        : (b.strMeal || '').localeCompare(a.strMeal || '')
     );
   }, [state.recipes, state.order]);
 
@@ -373,7 +449,6 @@ export const RecipeProvider = ({ children }) => {
   const contextValues = useMemo(
     () => ({
       state,
-      isPending,
       filteredRecipes,
       fetchRecipes,
       fetchRecipeByName,
@@ -381,6 +456,7 @@ export const RecipeProvider = ({ children }) => {
       fetchCategoriesAndAreas,
       handleCategorySelect,
       handleAreaSelect,
+      resetFilters,
       handleOrderChange,
       handleSearchedMeal,
       setSearchTerm,
@@ -391,7 +467,6 @@ export const RecipeProvider = ({ children }) => {
     }),
     [
       state,
-      isPending,
       filteredRecipes,
       fetchRecipes,
       fetchRecipeByName,
@@ -399,6 +474,7 @@ export const RecipeProvider = ({ children }) => {
       fetchCategoriesAndAreas,
       handleCategorySelect,
       handleAreaSelect,
+      resetFilters,
       handleOrderChange,
       handleSearchedMeal,
       setSearchTerm,
